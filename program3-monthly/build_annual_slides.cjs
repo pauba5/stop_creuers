@@ -125,7 +125,7 @@ const slide1 = htmlWrapper(`
             <div style="text-align: center; flex: 1;">
                 <div class="title-font highlight text-shadow" style="font-size: 110px; line-height: 1;">804</div>
                 <div class="text-shadow" style="font-size: 38px; font-weight: bold; text-transform: uppercase; margin-top: 10px; letter-spacing: 2px; color: #ffffff;">Creuers Arribats</div>
-                <div style="font-size: 20px; color: #bbb; margin-top: 6px;">Escales gener – octubre</div>
+                <div style="font-size: 20px; color: #bbb; margin-top: 6px;">Creuers gener – octubre</div>
             </div>
         </div>
         
@@ -138,13 +138,13 @@ const slide1 = htmlWrapper(`
             <div style="border-left: 2px solid rgba(255,255,255,0.25);"></div>
             <div style="flex: 1; text-align: center;">
                 <div class="title-font highlight text-shadow" style="font-size: 76px; line-height: 1;">+4%</div>
-                <div style="font-size: 24px; font-weight: bold; text-transform: uppercase; margin-top: 10px; color: #ffffff;">Escales vs 2025</div>
+                <div style="font-size: 24px; font-weight: bold; text-transform: uppercase; margin-top: 10px; color: #ffffff;">Creuers vs 2025</div>
                 <div style="font-size: 18px; color: #aaa; margin-top: 4px;">Mateix període: 774 creuers</div>
             </div>
         </div>
 
         <div style="margin-top: 30px; font-size: 19px; color: #ccc; background: rgba(0,0,0,0.5); padding: 10px 24px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.15);">
-            Total any 2025 sencer: <strong>3.997.443</strong> creueristes i <strong>892</strong> escales
+            Total any 2025 sencer: <strong>3.997.443</strong> creueristes i <strong>892</strong> creuers
         </div>
     </div>
 `, bgSlide1, '0.68');
