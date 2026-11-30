@@ -1,5 +1,6 @@
 import { execSync } from 'child_process';
 import fs from 'fs/promises';
+import { existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import axios from 'axios';
@@ -7,89 +8,157 @@ import axios from 'axios';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-function parseOcrNumber(str) {
-    if (!str) return 0;
-    let clean = str.replace(/\./g, '').replace(/,/g, '');
-    clean = clean.replace(/[gG]/g, '8').replace(/[oO]/g, '0').replace(/[lI]/g, '1').replace(/[sS]/g, '5');
-    const num = parseInt(clean, 10);
-    return isNaN(num) ? 0 : num;
+// Filtre de ferris segons la metodologia
+export const ferryKeywords = [
+    'GNV', 'GRIMALDI', 'BALEARIA', 'TRASMED', 'CRUISE ROMA', 'CRUISE BARCELONA', 
+    'CRUISE SARDEGNA', 'CRUISE EUROPA', 'MAJESTIC', 'TENACIA', 'ABEL MATUTES', 
+    'MARGARITA SALAS', 'CIUDAD DE', 'HYPATIA', 'ROSALIND FRANKLIN', 'KERRY', 
+    'VOLCAN DE', 'MARTIN I SOLER', 'MARTÍN I SOLER', 'FLORENCIA', 'EXCELLENT', 
+    'EXCELSIOR', 'LA SUPREMA', 'ECO ', 'ELEANOR', 'SICILIA', 'NAPOLI', 
+    'CAP DE BARBARIA', 'RAMON LLULL', 'JAUME', 'MARIE CURIE', 'VISUVIUS',
+    'GUBAL', 'DENIA', 'JINANAH', 'ULUSOY', 'EUROCARGO'
+];
+
+export function isFerry(shipName) {
+    if (!shipName) return false;
+    const name = shipName.toUpperCase();
+    return ferryKeywords.some(keyword => name.includes(keyword));
 }
 
-let cachedFullText = null;
+/**
+ * Descarrega el PDF de previsions a 7 dies des del servidor de plànols o Open Data
+ */
+export async function downloadForecastPdf(destinationPath) {
+    const urls = [
+        "https://planolws.portdebarcelona.cat/sftp/api/public/dl/CY2NbSpY/PortBcnCreuersFerris7dies.pdf",
+        "https://opendata.portdebarcelona.cat/dataset/0a5f703d-35e5-4262-84ac-b6930239f4aa/resource/695fb2cc-6a71-43a1-a040-4d907b6a2472/download/portbcncreuersferris7dies.pdf"
+    ];
 
-export async function extractPaxFromPDF(shipName) {
-    if (cachedFullText === null) {
-        const pdfUrl = "https://opendata.portdebarcelona.cat/dataset/0a5f703d-35e5-4262-84ac-b6930239f4aa/resource/695fb2cc-6a71-43a1-a040-4d907b6a2472/download/portbcncreuersferris7dies.pdf";
-        const pdfPath = join(__dirname, 'temp_forecast.pdf');
-        let fullText = '';
-        
+    let lastError = null;
+
+    for (const url of urls) {
         try {
-            console.log(`[OCR] Descarregant PDF des de ${pdfUrl}...`);
-            const response = await axios.get(pdfUrl, { responseType: 'arraybuffer', timeout: 30000 });
-            await fs.writeFile(pdfPath, response.data);
-            
-            console.log(`[OCR] Convertint pàgines del PDF a imatge (GS)...`);
-            const pngPattern = join(__dirname, 'temp_page_%d.png');
-            // Convert all 7 pages as 'today' is typically at the end
-            // Convertim a escala de grisos per consumir 10x menys memòria RAM a Railway (evitar petades OOM)
-            execSync(`gs -dNOPAUSE -dBATCH -sDEVICE=pnggray -r300 -dFirstPage=1 -dLastPage=7 -sOutputFile="${pngPattern}" "${pdfPath}"`);
-            
-            const files = await fs.readdir(__dirname);
-            const pngFiles = files.filter(f => f.startsWith('temp_page_') && f.endsWith('.png'));
-            
-            for (const file of pngFiles) {
-                const filePath = join(__dirname, file);
-                try {
-                    console.log(`[OCR] Llegint text de ${file} amb Tesseract...`);
-                    const out = execSync(`tesseract "${filePath}" stdout --psm 6`);
-                    fullText += out.toString() + '\n';
-                } catch (err) {
-                    console.warn(`[OCR] Avís: Tesseract ha fallat al llegir ${file}: ${err.message}. Continuem...`);
+            console.log(`[PDF] Descarregant previsió a 7 dies des de: ${url}...`);
+            const response = await axios.get(url, {
+                responseType: 'arraybuffer',
+                timeout: 30000,
+                headers: {
+                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
                 }
-                await fs.unlink(filePath).catch(() => {}); // Cleanup segur
-            }
-            
-            // Remove PDF
-            await fs.unlink(pdfPath);
-            cachedFullText = fullText;
-        } catch (e) {
-            console.error(`[OCR] Error en el procés: ${e.message}`);
-            // Ensure cleanup on error
-            try { await fs.unlink(pdfPath); } catch (ex) {}
-            return null;
+            });
+
+            await fs.writeFile(destinationPath, response.data);
+            console.log(`[PDF] Descarregat correctament a ${destinationPath}`);
+            return true;
+        } catch (err) {
+            console.warn(`[PDF] Error descarregant de ${url}: ${err.message}. Provant següent...`);
+            lastError = err;
         }
     }
 
-    try {
-        // Cerca del vaixell
-        const lines = cachedFullText.split('\n');
-        for (let line of lines) {
-            // Normalitzem una mica per evitar que espais OCR ens robin el match
-            const normalizedLine = line.toUpperCase().replace(/\s+/g, ' ');
-            const normalizedShip = shipName.toUpperCase().replace(/\s+/g, ' ');
-            
-            const escapedShip = normalizedShip.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            // Afegim delimitadors per evitar falsos positius (ex: EXPLORA I dins EXPLORA III)
-            const shipRegex = new RegExp(`\\b${escapedShip}(?![A-Z])`, 'i');
-            
-            if (shipRegex.test(normalizedLine)) {
-                console.log(`[OCR] Trobada la línia pel vaixell ${shipName}: ${line}`);
-                const paxMatches = [...line.matchAll(/([a-zA-Z0-9.,]+)Pax/gi)];
-                if (paxMatches.length >= 1) {
-                    let total = 0;
-                    for (const match of paxMatches) {
-                        total += parseOcrNumber(match[1]);
-                    }
-                    console.log(`[OCR] Valors extrets -> Suma total de ${paxMatches.length} valors Pax: ${total}`);
-                    return total;
-                }
-            }
-        }
-        console.log(`[OCR] Vaixell ${shipName} no trobat amb Pax al PDF.`);
-        
-    } catch (e) {
-        console.error(`[OCR] Error al buscar el vaixell: ${e.message}`);
-    }
+    throw new Error(`No s'ha pogut descarregar el PDF de cap font: ${lastError?.message}`);
+}
+
+/**
+ * Converteix les pàgines del PDF a PNG i extreu les escales via OCR Tesseract
+ */
+export async function parsePdfForecast(pdfPath) {
+    const pngPattern = join(__dirname, 'temp_ocr_page_%d.png');
+    console.log(`[OCR] Convertint pàgines del PDF a PNG en escala de grisos...`);
     
-    return null;
+    // Convertim fins a 7 pàgines (1 per dia) amb Ghostscript
+    execSync(`gs -dNOPAUSE -dBATCH -sDEVICE=pnggray -r300 -dFirstPage=1 -dLastPage=7 -sOutputFile="${pngPattern}" "${pdfPath}"`);
+    
+    const dirFiles = await fs.readdir(__dirname);
+    const pngFiles = dirFiles
+        .filter(f => f.startsWith('temp_ocr_page_') && f.endsWith('.png'))
+        .sort((a, b) => {
+            const numA = parseInt(a.replace('temp_ocr_page_', '').replace('.png', ''), 10);
+            const numB = parseInt(b.replace('temp_ocr_page_', '').replace('.png', ''), 10);
+            return numA - numB;
+        });
+
+    console.log(`[OCR] S'han generat ${pngFiles.length} pàgines. Processant OCR amb Tesseract...`);
+
+    const allCalls = [];
+    const lineRegex = /^(\d{2}[\.,]\d{3})\s+(.+?)\s+([0-9O][0-9][A-Z]|\b[A-Z0-9]{2,3}\b)\s+(\d{2}\/\d{2}\s+\d{2}:\d{2})\s+(.+?)\s+(\d{2}\/\d{2}\s+\d{2}:\d{2})\s+(.+)$/gm;
+
+    for (const file of pngFiles) {
+        const filePath = join(__dirname, file);
+        try {
+            const ocrText = execSync(`tesseract "${filePath}" stdout --psm 6`).toString();
+            
+            // Extreure la data de la capçalera de la pàgina (Creuers i Transbordadors DD/MM/YYYY)
+            const dateMatch = ocrText.match(/Creuers i Transbordadors\s+(\d{2}\/\d{2}\/\d{4})/i);
+            const pageDate = dateMatch ? dateMatch[1] : null;
+
+            let match;
+            while ((match = lineRegex.exec(ocrText)) !== null) {
+                const escala = match[1].replace(',', '.');
+                const vaixell = match[2].trim().toUpperCase();
+                const moll = match[3].replace(/^O/, '0').trim();
+                
+                const arribadaParts = match[4].trim().split(/\s+/);
+                const sortidaParts = match[6].trim().split(/\s+/);
+                
+                const arribadaData = arribadaParts[0];
+                const arribadaHora = arribadaParts[1] || '';
+                const sortidaData = sortidaParts[0];
+                const sortidaHora = sortidaParts[1] || '';
+                
+                const origen = match[5].trim();
+                const rawDesti = match[7].trim();
+                const cleanDesti = rawDesti.split(/(?:\||Port de Barcelona|Mercaderies|Vaixells|Terminal|Cabotatge|Adossat|WTC|;)/i)[0].trim().replace(/[,;.]$/, '');
+
+                allCalls.push({
+                    escala,
+                    vaixell,
+                    moll,
+                    arribadaData,
+                    arribadaHora,
+                    sortidaData,
+                    sortidaHora,
+                    origen,
+                    desti: cleanDesti,
+                    pageDate
+                });
+            }
+        } catch (err) {
+            console.warn(`[OCR] Error a la pàgina ${file}: ${err.message}. Continuem...`);
+        } finally {
+            await fs.unlink(filePath).catch(() => {});
+        }
+    }
+
+    return allCalls;
+}
+
+/**
+ * Obté les escales de creuers per a la data d'avui (o una data donada en format DD/MM/YYYY)
+ */
+export async function getCruiseCallsForDate(targetDateStr) {
+    const pdfPath = join(__dirname, 'temp_7dies.pdf');
+    try {
+        await downloadForecastPdf(pdfPath);
+        const allCalls = await parsePdfForecast(pdfPath);
+        
+        console.log(`[PREVISIÓ] Total escales trobades al PDF a 7 dies: ${allCalls.length}`);
+        
+        // Filtrem per la data sol·licitada
+        const callsOnDate = allCalls.filter(call => {
+            if (call.pageDate === targetDateStr) return true;
+            // Fallback: si coincideix la data d'arribada o sortida
+            const [dd, mm] = targetDateStr.split('/');
+            const shortDate = `${dd}/${mm}`;
+            return call.arribadaData === shortDate || call.sortidaData === shortDate;
+        });
+
+        // Excloem ferris
+        const cruiseCalls = callsOnDate.filter(call => !isFerry(call.vaixell));
+        
+        console.log(`[PREVISIÓ] Creuers identificats per a ${targetDateStr}: ${cruiseCalls.length}`);
+        return cruiseCalls;
+    } finally {
+        await fs.unlink(pdfPath).catch(() => {});
+    }
 }

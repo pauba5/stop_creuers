@@ -1,0 +1,1430 @@
+{
+  "MSC WORLD EUROPA": {
+    "maxPax": 6762,
+    "nominalPax": 5400,
+    "gt": 215863,
+    "company": "MSC Cruises",
+    "operativaHabitual": "base"
+  },
+  "MSC GRANDIOSA": {
+    "maxPax": 6334,
+    "nominalPax": 4842,
+    "gt": 181541,
+    "company": "MSC Cruises",
+    "operativaHabitual": "base"
+  },
+  "MSC VIRTUOSA": {
+    "maxPax": 6334,
+    "nominalPax": 4842,
+    "gt": 181541,
+    "company": "MSC Cruises",
+    "operativaHabitual": "base"
+  },
+  "MSC SEASHORE": {
+    "maxPax": 5877,
+    "nominalPax": 4540,
+    "gt": 170412,
+    "company": "MSC Cruises",
+    "operativaHabitual": "base"
+  },
+  "MSC SEAVIEW": {
+    "maxPax": 5336,
+    "nominalPax": 4132,
+    "gt": 153516,
+    "company": "MSC Cruises",
+    "operativaHabitual": "base"
+  },
+  "MSC SEASIDE": {
+    "maxPax": 5119,
+    "nominalPax": 4132,
+    "gt": 153516,
+    "company": "MSC Cruises",
+    "operativaHabitual": "base"
+  },
+  "MSC MERAVIGLIA": {
+    "maxPax": 5714,
+    "nominalPax": 4488,
+    "gt": 171598,
+    "company": "MSC Cruises",
+    "operativaHabitual": "base"
+  },
+  "MSC BELLISSIMA": {
+    "maxPax": 5686,
+    "nominalPax": 4434,
+    "gt": 171598,
+    "company": "MSC Cruises",
+    "operativaHabitual": "base"
+  },
+  "MSC SPLENDIDA": {
+    "maxPax": 4363,
+    "nominalPax": 3274,
+    "gt": 137936,
+    "company": "MSC Cruises",
+    "operativaHabitual": "base"
+  },
+  "MSC FANTASIA": {
+    "maxPax": 4363,
+    "nominalPax": 3274,
+    "gt": 137936,
+    "company": "MSC Cruises",
+    "operativaHabitual": "base"
+  },
+  "MSC DIVINA": {
+    "maxPax": 4345,
+    "nominalPax": 3502,
+    "gt": 139072,
+    "company": "MSC Cruises",
+    "operativaHabitual": "base"
+  },
+  "MSC PREZIOSA": {
+    "maxPax": 4345,
+    "nominalPax": 3502,
+    "gt": 139072,
+    "company": "MSC Cruises",
+    "operativaHabitual": "base"
+  },
+  "MSC MAGNIFICA": {
+    "maxPax": 3223,
+    "nominalPax": 2518,
+    "gt": 95128,
+    "company": "MSC Cruises",
+    "operativaHabitual": "transit"
+  },
+  "MSC POESIA": {
+    "maxPax": 3223,
+    "nominalPax": 2550,
+    "gt": 92627,
+    "company": "MSC Cruises",
+    "operativaHabitual": "transit"
+  },
+  "MSC ORCHESTRA": {
+    "maxPax": 3223,
+    "nominalPax": 2550,
+    "gt": 92409,
+    "company": "MSC Cruises",
+    "operativaHabitual": "transit"
+  },
+  "MSC MUSICA": {
+    "maxPax": 3223,
+    "nominalPax": 2550,
+    "gt": 92409,
+    "company": "MSC Cruises",
+    "operativaHabitual": "transit"
+  },
+  "MSC OPERA": {
+    "maxPax": 2679,
+    "nominalPax": 2150,
+    "gt": 65591,
+    "company": "MSC Cruises",
+    "operativaHabitual": "transit"
+  },
+  "MSC SINFONIA": {
+    "maxPax": 2679,
+    "nominalPax": 2087,
+    "gt": 65542,
+    "company": "MSC Cruises",
+    "operativaHabitual": "transit"
+  },
+  "MSC ARMONIA": {
+    "maxPax": 2679,
+    "nominalPax": 2087,
+    "gt": 65542,
+    "company": "MSC Cruises",
+    "operativaHabitual": "transit"
+  },
+  "MSC LIRICA": {
+    "maxPax": 2679,
+    "nominalPax": 2087,
+    "gt": 65542,
+    "company": "MSC Cruises",
+    "operativaHabitual": "transit"
+  },
+  "COSTA SMERALDA": {
+    "maxPax": 6554,
+    "nominalPax": 5224,
+    "gt": 185010,
+    "company": "Costa Cruises",
+    "operativaHabitual": "base"
+  },
+  "COSTA TOSCANA": {
+    "maxPax": 6554,
+    "nominalPax": 5224,
+    "gt": 185010,
+    "company": "Costa Cruises",
+    "operativaHabitual": "base"
+  },
+  "COSTA DIADEMA": {
+    "maxPax": 4947,
+    "nominalPax": 3724,
+    "gt": 132500,
+    "company": "Costa Cruises",
+    "operativaHabitual": "base"
+  },
+  "COSTA FIRENZE": {
+    "maxPax": 5260,
+    "nominalPax": 4232,
+    "gt": 135156,
+    "company": "Costa Cruises",
+    "operativaHabitual": "base"
+  },
+  "COSTA FASCINOSA": {
+    "maxPax": 3800,
+    "nominalPax": 3012,
+    "gt": 113307,
+    "company": "Costa Cruises",
+    "operativaHabitual": "base"
+  },
+  "COSTA FAVOLOSA": {
+    "maxPax": 3800,
+    "nominalPax": 3012,
+    "gt": 113307,
+    "company": "Costa Cruises",
+    "operativaHabitual": "base"
+  },
+  "COSTA PACIFICA": {
+    "maxPax": 3780,
+    "nominalPax": 3004,
+    "gt": 114288,
+    "company": "Costa Cruises",
+    "operativaHabitual": "base"
+  },
+  "COSTA DELIZIOSA": {
+    "maxPax": 2826,
+    "nominalPax": 2260,
+    "gt": 92720,
+    "company": "Costa Cruises",
+    "operativaHabitual": "transit"
+  },
+  "COSTA FORTUNA": {
+    "maxPax": 3470,
+    "nominalPax": 2702,
+    "gt": 102587,
+    "company": "Costa Cruises",
+    "operativaHabitual": "base"
+  },
+  "AIDACOSMA": {
+    "maxPax": 6600,
+    "nominalPax": 5200,
+    "gt": 183774,
+    "company": "AIDA Cruises",
+    "operativaHabitual": "base"
+  },
+  "AIDANOVA": {
+    "maxPax": 6600,
+    "nominalPax": 5200,
+    "gt": 183858,
+    "company": "AIDA Cruises",
+    "operativaHabitual": "base"
+  },
+  "AIDAPERLA": {
+    "maxPax": 3286,
+    "nominalPax": 3130,
+    "gt": 125572,
+    "company": "AIDA Cruises",
+    "operativaHabitual": "base"
+  },
+  "AIDAPRIMA": {
+    "maxPax": 3286,
+    "nominalPax": 3130,
+    "gt": 125572,
+    "company": "AIDA Cruises",
+    "operativaHabitual": "base"
+  },
+  "AIDASTELLA": {
+    "maxPax": 2700,
+    "nominalPax": 2194,
+    "gt": 71304,
+    "company": "AIDA Cruises",
+    "operativaHabitual": "transit"
+  },
+  "AIDABLU": {
+    "maxPax": 2500,
+    "nominalPax": 2174,
+    "gt": 71304,
+    "company": "AIDA Cruises",
+    "operativaHabitual": "transit"
+  },
+  "AIDAMAR": {
+    "maxPax": 2686,
+    "nominalPax": 2194,
+    "gt": 71304,
+    "company": "AIDA Cruises",
+    "operativaHabitual": "transit"
+  },
+  "AIDASOL": {
+    "maxPax": 2686,
+    "nominalPax": 2194,
+    "gt": 71304,
+    "company": "AIDA Cruises",
+    "operativaHabitual": "transit"
+  },
+  "AIDABELLA": {
+    "maxPax": 2500,
+    "nominalPax": 2050,
+    "gt": 69203,
+    "company": "AIDA Cruises",
+    "operativaHabitual": "transit"
+  },
+  "AIDALUNA": {
+    "maxPax": 2500,
+    "nominalPax": 2100,
+    "gt": 69203,
+    "company": "AIDA Cruises",
+    "operativaHabitual": "transit"
+  },
+  "AIDADIVA": {
+    "maxPax": 2500,
+    "nominalPax": 2050,
+    "gt": 69203,
+    "company": "AIDA Cruises",
+    "operativaHabitual": "transit"
+  },
+  "ALLURE OF THE SEAS": {
+    "maxPax": 6780,
+    "nominalPax": 5484,
+    "gt": 225282,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "base"
+  },
+  "OASIS OF THE SEAS": {
+    "maxPax": 6771,
+    "nominalPax": 5400,
+    "gt": 226838,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "base"
+  },
+  "SYMPHONY OF THE SEAS": {
+    "maxPax": 6680,
+    "nominalPax": 5518,
+    "gt": 228081,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "base"
+  },
+  "HARMONY OF THE SEAS": {
+    "maxPax": 6687,
+    "nominalPax": 5479,
+    "gt": 226963,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "base"
+  },
+  "WONDER OF THE SEAS": {
+    "maxPax": 6988,
+    "nominalPax": 5734,
+    "gt": 236857,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "base"
+  },
+  "UTOPIA OF THE SEAS": {
+    "maxPax": 7000,
+    "nominalPax": 5668,
+    "gt": 236473,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "base"
+  },
+  "ODYSSEY OF THE SEAS": {
+    "maxPax": 5510,
+    "nominalPax": 4284,
+    "gt": 167704,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "transit"
+  },
+  "ANTHEM OF THE SEAS": {
+    "maxPax": 4905,
+    "nominalPax": 4180,
+    "gt": 168666,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "transit"
+  },
+  "EXPLORER OF THE SEAS": {
+    "maxPax": 4290,
+    "nominalPax": 3286,
+    "gt": 137308,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "transit"
+  },
+  "VOYAGER OF THE SEAS": {
+    "maxPax": 4000,
+    "nominalPax": 3114,
+    "gt": 137276,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "transit"
+  },
+  "BRILLIANCE OF THE SEAS": {
+    "maxPax": 2543,
+    "nominalPax": 2142,
+    "gt": 90090,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "transit"
+  },
+  "JEWEL OF THE SEAS": {
+    "maxPax": 2501,
+    "nominalPax": 2112,
+    "gt": 90090,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "transit"
+  },
+  "SERENADE OF THE SEAS": {
+    "maxPax": 2476,
+    "nominalPax": 2143,
+    "gt": 90090,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "transit"
+  },
+  "RADIANCE OF THE SEAS": {
+    "maxPax": 2466,
+    "nominalPax": 2143,
+    "gt": 90090,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "transit"
+  },
+  "RHAPSODY OF THE SEAS": {
+    "maxPax": 2416,
+    "nominalPax": 1998,
+    "gt": 78491,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "transit"
+  },
+  "VISION OF THE SEAS": {
+    "maxPax": 2514,
+    "nominalPax": 2050,
+    "gt": 78340,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "transit"
+  },
+  "LEGEND OF THE SEAS": {
+    "maxPax": 2074,
+    "nominalPax": 1804,
+    "gt": 69130,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "transit"
+  },
+  "NORWEGIAN EPIC": {
+    "maxPax": 5183,
+    "nominalPax": 4100,
+    "gt": 155873,
+    "company": "Norwegian Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "NORWEGIAN ESCAPE": {
+    "maxPax": 5218,
+    "nominalPax": 4266,
+    "gt": 164600,
+    "company": "Norwegian Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "NORWEGIAN PRIMA": {
+    "maxPax": 3950,
+    "nominalPax": 3100,
+    "gt": 143535,
+    "company": "Norwegian Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "NORWEGIAN VIVA": {
+    "maxPax": 3950,
+    "nominalPax": 3100,
+    "gt": 143535,
+    "company": "Norwegian Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "NORWEGIAN BREAKAWAY": {
+    "maxPax": 4500,
+    "nominalPax": 3963,
+    "gt": 145655,
+    "company": "Norwegian Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "NORWEGIAN GETAWAY": {
+    "maxPax": 4500,
+    "nominalPax": 3963,
+    "gt": 145655,
+    "company": "Norwegian Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "NORWEGIAN ENCORE": {
+    "maxPax": 4903,
+    "nominalPax": 3998,
+    "gt": 169116,
+    "company": "Norwegian Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "NORWEGIAN BLISS": {
+    "maxPax": 4905,
+    "nominalPax": 4004,
+    "gt": 168028,
+    "company": "Norwegian Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "NORWEGIAN JOY": {
+    "maxPax": 4622,
+    "nominalPax": 3883,
+    "gt": 167725,
+    "company": "Norwegian Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "NORWEGIAN DAWN": {
+    "maxPax": 2808,
+    "nominalPax": 2340,
+    "gt": 92250,
+    "company": "Norwegian Cruise Line",
+    "operativaHabitual": "transit"
+  },
+  "NORWEGIAN STAR": {
+    "maxPax": 2848,
+    "nominalPax": 2348,
+    "gt": 91740,
+    "company": "Norwegian Cruise Line",
+    "operativaHabitual": "transit"
+  },
+  "NORWEGIAN GEM": {
+    "maxPax": 2873,
+    "nominalPax": 2394,
+    "gt": 93530,
+    "company": "Norwegian Cruise Line",
+    "operativaHabitual": "transit"
+  },
+  "NORWEGIAN JADE": {
+    "maxPax": 2882,
+    "nominalPax": 2402,
+    "gt": 93558,
+    "company": "Norwegian Cruise Line",
+    "operativaHabitual": "transit"
+  },
+  "NORWEGIAN PEARL": {
+    "maxPax": 2873,
+    "nominalPax": 2394,
+    "gt": 93530,
+    "company": "Norwegian Cruise Line",
+    "operativaHabitual": "transit"
+  },
+  "CELEBRITY BEYOND": {
+    "maxPax": 3937,
+    "nominalPax": 3260,
+    "gt": 141420,
+    "company": "Celebrity Cruises",
+    "operativaHabitual": "base"
+  },
+  "CELEBRITY ASCENT": {
+    "maxPax": 3937,
+    "nominalPax": 3260,
+    "gt": 141420,
+    "company": "Celebrity Cruises",
+    "operativaHabitual": "base"
+  },
+  "CELEBRITY APEX": {
+    "maxPax": 3405,
+    "nominalPax": 2910,
+    "gt": 130818,
+    "company": "Celebrity Cruises",
+    "operativaHabitual": "base"
+  },
+  "CELEBRITY EDGE": {
+    "maxPax": 3405,
+    "nominalPax": 2918,
+    "gt": 130818,
+    "company": "Celebrity Cruises",
+    "operativaHabitual": "base"
+  },
+  "CELEBRITY XCEL": {
+    "maxPax": 3950,
+    "nominalPax": 3260,
+    "gt": 141420,
+    "company": "Celebrity Cruises",
+    "operativaHabitual": "base"
+  },
+  "CELEBRITY EQUINOX": {
+    "maxPax": 3148,
+    "nominalPax": 2852,
+    "gt": 121878,
+    "company": "Celebrity Cruises",
+    "operativaHabitual": "base"
+  },
+  "CELEBRITY ECLIPSE": {
+    "maxPax": 3148,
+    "nominalPax": 2852,
+    "gt": 121878,
+    "company": "Celebrity Cruises",
+    "operativaHabitual": "transit"
+  },
+  "CELEBRITY SILHOUETTE": {
+    "maxPax": 3324,
+    "nominalPax": 2886,
+    "gt": 122210,
+    "company": "Celebrity Cruises",
+    "operativaHabitual": "transit"
+  },
+  "CELEBRITY REFLECTION": {
+    "maxPax": 3609,
+    "nominalPax": 3046,
+    "gt": 125366,
+    "company": "Celebrity Cruises",
+    "operativaHabitual": "transit"
+  },
+  "CELEBRITY SOLSTICE": {
+    "maxPax": 3148,
+    "nominalPax": 2852,
+    "gt": 121878,
+    "company": "Celebrity Cruises",
+    "operativaHabitual": "transit"
+  },
+  "CELEBRITY INFINITY": {
+    "maxPax": 2604,
+    "nominalPax": 2170,
+    "gt": 91000,
+    "company": "Celebrity Cruises",
+    "operativaHabitual": "base"
+  },
+  "CELEBRITY CONSTELLATION": {
+    "maxPax": 2604,
+    "nominalPax": 2170,
+    "gt": 91000,
+    "company": "Celebrity Cruises",
+    "operativaHabitual": "transit"
+  },
+  "SCARLET LADY": {
+    "maxPax": 2770,
+    "nominalPax": 2700,
+    "gt": 110000,
+    "company": "Virgin Voyages",
+    "operativaHabitual": "base"
+  },
+  "VALIANT LADY": {
+    "maxPax": 2770,
+    "nominalPax": 2700,
+    "gt": 110000,
+    "company": "Virgin Voyages",
+    "operativaHabitual": "base"
+  },
+  "RESILIENT LADY": {
+    "maxPax": 2770,
+    "nominalPax": 2700,
+    "gt": 110000,
+    "company": "Virgin Voyages",
+    "operativaHabitual": "base"
+  },
+  "MEIN SCHIFF 1": {
+    "maxPax": 3132,
+    "nominalPax": 2894,
+    "gt": 111554,
+    "company": "TUI Cruises",
+    "operativaHabitual": "transit"
+  },
+  "MEIN SCHIFF 2": {
+    "maxPax": 3132,
+    "nominalPax": 2894,
+    "gt": 111554,
+    "company": "TUI Cruises",
+    "operativaHabitual": "transit"
+  },
+  "MEIN SCHIFF 3": {
+    "maxPax": 2700,
+    "nominalPax": 2506,
+    "gt": 99526,
+    "company": "TUI Cruises",
+    "operativaHabitual": "transit"
+  },
+  "MEIN SCHIFF 4": {
+    "maxPax": 2700,
+    "nominalPax": 2506,
+    "gt": 99526,
+    "company": "TUI Cruises",
+    "operativaHabitual": "transit"
+  },
+  "MEIN SCHIFF 5": {
+    "maxPax": 2794,
+    "nominalPax": 2534,
+    "gt": 98785,
+    "company": "TUI Cruises",
+    "operativaHabitual": "transit"
+  },
+  "MEIN SCHIFF 6": {
+    "maxPax": 2794,
+    "nominalPax": 2534,
+    "gt": 98811,
+    "company": "TUI Cruises",
+    "operativaHabitual": "transit"
+  },
+  "MEIN SCHIFF 7": {
+    "maxPax": 3100,
+    "nominalPax": 2894,
+    "gt": 112962,
+    "company": "TUI Cruises",
+    "operativaHabitual": "transit"
+  },
+  "MEIN SCHIFF RELAX": {
+    "maxPax": 4100,
+    "nominalPax": 3984,
+    "gt": 158000,
+    "company": "TUI Cruises",
+    "operativaHabitual": "base"
+  },
+  "MEIN SCHIFF FLOW": {
+    "maxPax": 4100,
+    "nominalPax": 3984,
+    "gt": 158000,
+    "company": "TUI Cruises",
+    "operativaHabitual": "base"
+  },
+  "SUN PRINCESS": {
+    "maxPax": 5189,
+    "nominalPax": 4300,
+    "gt": 177882,
+    "company": "Princess Cruises",
+    "operativaHabitual": "base"
+  },
+  "STAR PRINCESS": {
+    "maxPax": 5189,
+    "nominalPax": 4300,
+    "gt": 177882,
+    "company": "Princess Cruises",
+    "operativaHabitual": "base"
+  },
+  "ENCHANTED PRINCESS": {
+    "maxPax": 4610,
+    "nominalPax": 3660,
+    "gt": 145281,
+    "company": "Princess Cruises",
+    "operativaHabitual": "base"
+  },
+  "DISCOVERY PRINCESS": {
+    "maxPax": 4610,
+    "nominalPax": 3660,
+    "gt": 145000,
+    "company": "Princess Cruises",
+    "operativaHabitual": "base"
+  },
+  "SKY PRINCESS": {
+    "maxPax": 4610,
+    "nominalPax": 3660,
+    "gt": 145281,
+    "company": "Princess Cruises",
+    "operativaHabitual": "base"
+  },
+  "REGAL PRINCESS": {
+    "maxPax": 4272,
+    "nominalPax": 3560,
+    "gt": 142281,
+    "company": "Princess Cruises",
+    "operativaHabitual": "transit"
+  },
+  "ROYAL PRINCESS": {
+    "maxPax": 4272,
+    "nominalPax": 3560,
+    "gt": 142281,
+    "company": "Princess Cruises",
+    "operativaHabitual": "transit"
+  },
+  "MAJESTIC PRINCESS": {
+    "maxPax": 4272,
+    "nominalPax": 3560,
+    "gt": 143700,
+    "company": "Princess Cruises",
+    "operativaHabitual": "transit"
+  },
+  "ISLAND PRINCESS": {
+    "maxPax": 2390,
+    "nominalPax": 2200,
+    "gt": 91627,
+    "company": "Princess Cruises",
+    "operativaHabitual": "transit"
+  },
+  "CORAL PRINCESS": {
+    "maxPax": 2390,
+    "nominalPax": 2000,
+    "gt": 91627,
+    "company": "Princess Cruises",
+    "operativaHabitual": "transit"
+  },
+  "ARVIA": {
+    "maxPax": 6500,
+    "nominalPax": 5200,
+    "gt": 185581,
+    "company": "P&O Cruises",
+    "operativaHabitual": "transit"
+  },
+  "IONA": {
+    "maxPax": 6500,
+    "nominalPax": 5200,
+    "gt": 184089,
+    "company": "P&O Cruises",
+    "operativaHabitual": "transit"
+  },
+  "BRITANNIA": {
+    "maxPax": 4324,
+    "nominalPax": 3647,
+    "gt": 143730,
+    "company": "P&O Cruises",
+    "operativaHabitual": "transit"
+  },
+  "VENTURA": {
+    "maxPax": 3597,
+    "nominalPax": 3078,
+    "gt": 116017,
+    "company": "P&O Cruises",
+    "operativaHabitual": "transit"
+  },
+  "AZURA": {
+    "maxPax": 3597,
+    "nominalPax": 3100,
+    "gt": 115055,
+    "company": "P&O Cruises",
+    "operativaHabitual": "transit"
+  },
+  "ARCADIA": {
+    "maxPax": 2459,
+    "nominalPax": 2094,
+    "gt": 83781,
+    "company": "P&O Cruises",
+    "operativaHabitual": "transit"
+  },
+  "AURORA": {
+    "maxPax": 1950,
+    "nominalPax": 1874,
+    "gt": 76152,
+    "company": "P&O Cruises",
+    "operativaHabitual": "transit"
+  },
+  "QUEEN MARY 2": {
+    "maxPax": 3090,
+    "nominalPax": 2691,
+    "gt": 149215,
+    "company": "Cunard Line",
+    "operativaHabitual": "transit"
+  },
+  "QUEEN ANNE": {
+    "maxPax": 3353,
+    "nominalPax": 2996,
+    "gt": 113000,
+    "company": "Cunard Line",
+    "operativaHabitual": "transit"
+  },
+  "QUEEN VICTORIA": {
+    "maxPax": 2489,
+    "nominalPax": 2061,
+    "gt": 90049,
+    "company": "Cunard Line",
+    "operativaHabitual": "transit"
+  },
+  "QUEEN ELIZABETH": {
+    "maxPax": 2547,
+    "nominalPax": 2081,
+    "gt": 90901,
+    "company": "Cunard Line",
+    "operativaHabitual": "transit"
+  },
+  "DISNEY DREAM": {
+    "maxPax": 4000,
+    "nominalPax": 2500,
+    "gt": 129690,
+    "company": "Disney Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "DISNEY FANTASY": {
+    "maxPax": 4000,
+    "nominalPax": 2500,
+    "gt": 129690,
+    "company": "Disney Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "DISNEY MAGIC": {
+    "maxPax": 2700,
+    "nominalPax": 1754,
+    "gt": 83969,
+    "company": "Disney Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "DISNEY WISH": {
+    "maxPax": 5000,
+    "nominalPax": 4000,
+    "gt": 144000,
+    "company": "Disney Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "VIKING STAR": {
+    "maxPax": 930,
+    "nominalPax": 930,
+    "gt": 47800,
+    "company": "Viking Ocean Cruises",
+    "operativaHabitual": "base"
+  },
+  "VIKING SEA": {
+    "maxPax": 930,
+    "nominalPax": 930,
+    "gt": 47800,
+    "company": "Viking Ocean Cruises",
+    "operativaHabitual": "base"
+  },
+  "VIKING SKY": {
+    "maxPax": 930,
+    "nominalPax": 930,
+    "gt": 47800,
+    "company": "Viking Ocean Cruises",
+    "operativaHabitual": "base"
+  },
+  "VIKING SUN": {
+    "maxPax": 930,
+    "nominalPax": 930,
+    "gt": 47800,
+    "company": "Viking Ocean Cruises",
+    "operativaHabitual": "base"
+  },
+  "VIKING ORION": {
+    "maxPax": 930,
+    "nominalPax": 930,
+    "gt": 47800,
+    "company": "Viking Ocean Cruises",
+    "operativaHabitual": "base"
+  },
+  "VIKING JUPITER": {
+    "maxPax": 930,
+    "nominalPax": 930,
+    "gt": 47800,
+    "company": "Viking Ocean Cruises",
+    "operativaHabitual": "base"
+  },
+  "VIKING VENUS": {
+    "maxPax": 930,
+    "nominalPax": 930,
+    "gt": 47800,
+    "company": "Viking Ocean Cruises",
+    "operativaHabitual": "base"
+  },
+  "VIKING MARS": {
+    "maxPax": 930,
+    "nominalPax": 930,
+    "gt": 47800,
+    "company": "Viking Ocean Cruises",
+    "operativaHabitual": "base"
+  },
+  "VIKING NEPTUNE": {
+    "maxPax": 930,
+    "nominalPax": 930,
+    "gt": 47800,
+    "company": "Viking Ocean Cruises",
+    "operativaHabitual": "base"
+  },
+  "VIKING SATURN": {
+    "maxPax": 930,
+    "nominalPax": 930,
+    "gt": 47800,
+    "company": "Viking Ocean Cruises",
+    "operativaHabitual": "base"
+  },
+  "VIKING VELA": {
+    "maxPax": 998,
+    "nominalPax": 998,
+    "gt": 54300,
+    "company": "Viking Ocean Cruises",
+    "operativaHabitual": "base"
+  },
+  "VIKING MIRA": {
+    "maxPax": 998,
+    "nominalPax": 998,
+    "gt": 54300,
+    "company": "Viking Ocean Cruises",
+    "operativaHabitual": "base"
+  },
+  "MARINA": {
+    "maxPax": 1447,
+    "nominalPax": 1250,
+    "gt": 66084,
+    "company": "Oceania Cruises",
+    "operativaHabitual": "base"
+  },
+  "RIVIERA": {
+    "maxPax": 1447,
+    "nominalPax": 1250,
+    "gt": 66084,
+    "company": "Oceania Cruises",
+    "operativaHabitual": "base"
+  },
+  "VISTA": {
+    "maxPax": 1469,
+    "nominalPax": 1200,
+    "gt": 67817,
+    "company": "Oceania Cruises",
+    "operativaHabitual": "base"
+  },
+  "ALLURA": {
+    "maxPax": 1469,
+    "nominalPax": 1200,
+    "gt": 67817,
+    "company": "Oceania Cruises",
+    "operativaHabitual": "base"
+  },
+  "NAUTICA": {
+    "maxPax": 824,
+    "nominalPax": 684,
+    "gt": 30277,
+    "company": "Oceania Cruises",
+    "operativaHabitual": "transit"
+  },
+  "REGATTA": {
+    "maxPax": 824,
+    "nominalPax": 684,
+    "gt": 30277,
+    "company": "Oceania Cruises",
+    "operativaHabitual": "transit"
+  },
+  "INSIGNIA": {
+    "maxPax": 824,
+    "nominalPax": 684,
+    "gt": 30277,
+    "company": "Oceania Cruises",
+    "operativaHabitual": "transit"
+  },
+  "SIRENA": {
+    "maxPax": 824,
+    "nominalPax": 684,
+    "gt": 30277,
+    "company": "Oceania Cruises",
+    "operativaHabitual": "transit"
+  },
+  "SILVER RAY": {
+    "maxPax": 728,
+    "nominalPax": 728,
+    "gt": 54700,
+    "company": "Silversea Cruises",
+    "operativaHabitual": "base"
+  },
+  "SILVER NOVA": {
+    "maxPax": 728,
+    "nominalPax": 728,
+    "gt": 54700,
+    "company": "Silversea Cruises",
+    "operativaHabitual": "base"
+  },
+  "SILVER DAWN": {
+    "maxPax": 596,
+    "nominalPax": 596,
+    "gt": 40700,
+    "company": "Silversea Cruises",
+    "operativaHabitual": "base"
+  },
+  "SILVER MOON": {
+    "maxPax": 596,
+    "nominalPax": 596,
+    "gt": 40700,
+    "company": "Silversea Cruises",
+    "operativaHabitual": "base"
+  },
+  "SILVER MUSE": {
+    "maxPax": 596,
+    "nominalPax": 596,
+    "gt": 40700,
+    "company": "Silversea Cruises",
+    "operativaHabitual": "base"
+  },
+  "SILVER SPIRIT": {
+    "maxPax": 608,
+    "nominalPax": 608,
+    "gt": 39519,
+    "company": "Silversea Cruises",
+    "operativaHabitual": "base"
+  },
+  "SILVER WHISPER": {
+    "maxPax": 392,
+    "nominalPax": 382,
+    "gt": 28258,
+    "company": "Silversea Cruises",
+    "operativaHabitual": "transit"
+  },
+  "SILVER SHADOW": {
+    "maxPax": 392,
+    "nominalPax": 382,
+    "gt": 28258,
+    "company": "Silversea Cruises",
+    "operativaHabitual": "transit"
+  },
+  "SILVER WIND": {
+    "maxPax": 274,
+    "nominalPax": 274,
+    "gt": 17400,
+    "company": "Silversea Cruises",
+    "operativaHabitual": "transit"
+  },
+  "SEVEN SEAS GRANDEUR": {
+    "maxPax": 750,
+    "nominalPax": 750,
+    "gt": 55500,
+    "company": "Regent Seven Seas",
+    "operativaHabitual": "base"
+  },
+  "SEVEN SEAS SPLENDOR": {
+    "maxPax": 750,
+    "nominalPax": 750,
+    "gt": 55254,
+    "company": "Regent Seven Seas",
+    "operativaHabitual": "base"
+  },
+  "SEVEN SEAS EXPLORER": {
+    "maxPax": 750,
+    "nominalPax": 750,
+    "gt": 55254,
+    "company": "Regent Seven Seas",
+    "operativaHabitual": "base"
+  },
+  "SEVEN SEAS VOYAGER": {
+    "maxPax": 700,
+    "nominalPax": 700,
+    "gt": 42363,
+    "company": "Regent Seven Seas",
+    "operativaHabitual": "transit"
+  },
+  "SEVEN SEAS MARINER": {
+    "maxPax": 700,
+    "nominalPax": 700,
+    "gt": 48075,
+    "company": "Regent Seven Seas",
+    "operativaHabitual": "transit"
+  },
+  "SEVEN SEAS NAVIGATOR": {
+    "maxPax": 490,
+    "nominalPax": 490,
+    "gt": 28803,
+    "company": "Regent Seven Seas",
+    "operativaHabitual": "transit"
+  },
+  "SEABOURN OVATION": {
+    "maxPax": 600,
+    "nominalPax": 600,
+    "gt": 41865,
+    "company": "Seabourn",
+    "operativaHabitual": "base"
+  },
+  "SEABOURN ENCORE": {
+    "maxPax": 600,
+    "nominalPax": 600,
+    "gt": 41865,
+    "company": "Seabourn",
+    "operativaHabitual": "base"
+  },
+  "SEABOURN QUEST": {
+    "maxPax": 458,
+    "nominalPax": 458,
+    "gt": 32346,
+    "company": "Seabourn",
+    "operativaHabitual": "transit"
+  },
+  "SEABOURN SOJOURN": {
+    "maxPax": 458,
+    "nominalPax": 458,
+    "gt": 32346,
+    "company": "Seabourn",
+    "operativaHabitual": "transit"
+  },
+  "SEABOURN VENTURE": {
+    "maxPax": 317,
+    "nominalPax": 317,
+    "gt": 23000,
+    "company": "Seabourn",
+    "operativaHabitual": "transit"
+  },
+  "SEABOURN PURSUIT": {
+    "maxPax": 317,
+    "nominalPax": 317,
+    "gt": 23000,
+    "company": "Seabourn",
+    "operativaHabitual": "transit"
+  },
+  "MARELLA VOYAGER": {
+    "maxPax": 2681,
+    "nominalPax": 1912,
+    "gt": 77303,
+    "company": "Marella Cruises",
+    "operativaHabitual": "transit"
+  },
+  "MARELLA EXPLORER": {
+    "maxPax": 2114,
+    "nominalPax": 1924,
+    "gt": 76998,
+    "company": "Marella Cruises",
+    "operativaHabitual": "transit"
+  },
+  "MARELLA EXPLORER 2": {
+    "maxPax": 1814,
+    "nominalPax": 1814,
+    "gt": 71545,
+    "company": "Marella Cruises",
+    "operativaHabitual": "transit"
+  },
+  "MARELLA DISCOVERY": {
+    "maxPax": 2074,
+    "nominalPax": 1830,
+    "gt": 69130,
+    "company": "Marella Cruises",
+    "operativaHabitual": "transit"
+  },
+  "MARELLA DISCOVERY 2": {
+    "maxPax": 2074,
+    "nominalPax": 1830,
+    "gt": 69130,
+    "company": "Marella Cruises",
+    "operativaHabitual": "transit"
+  },
+  "CARNIVAL LEGEND": {
+    "maxPax": 2610,
+    "nominalPax": 2124,
+    "gt": 88500,
+    "company": "Carnival Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "CARNIVAL PRIDE": {
+    "maxPax": 2610,
+    "nominalPax": 2124,
+    "gt": 88500,
+    "company": "Carnival Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "CARNIVAL MIRACLE": {
+    "maxPax": 2610,
+    "nominalPax": 2124,
+    "gt": 88500,
+    "company": "Carnival Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "EXPLORA I": {
+    "maxPax": 922,
+    "nominalPax": 922,
+    "gt": 63900,
+    "company": "Explora Journeys (MSC)",
+    "operativaHabitual": "base"
+  },
+  "EXPLORA II": {
+    "maxPax": 922,
+    "nominalPax": 922,
+    "gt": 63900,
+    "company": "Explora Journeys (MSC)",
+    "operativaHabitual": "base"
+  },
+  "CRYSTAL SYMPHONY": {
+    "maxPax": 960,
+    "nominalPax": 606,
+    "gt": 51044,
+    "company": "Crystal Cruises",
+    "operativaHabitual": "base"
+  },
+  "CRYSTAL SERENITY": {
+    "maxPax": 1070,
+    "nominalPax": 740,
+    "gt": 68870,
+    "company": "Crystal Cruises",
+    "operativaHabitual": "base"
+  },
+  "CORINTHIAN": {
+    "maxPax": 114,
+    "nominalPax": 100,
+    "gt": 4077,
+    "company": "Grand Circle Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "CLIO": {
+    "maxPax": 100,
+    "nominalPax": 89,
+    "gt": 3505,
+    "company": "Grand Circle Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "EUROPA 2": {
+    "maxPax": 516,
+    "nominalPax": 500,
+    "gt": 42830,
+    "company": "Hapag-Lloyd Cruises",
+    "operativaHabitual": "base"
+  },
+  "EUROPA": {
+    "maxPax": 408,
+    "nominalPax": 408,
+    "gt": 28890,
+    "company": "Hapag-Lloyd Cruises",
+    "operativaHabitual": "transit"
+  },
+  "HANSEATIC NATURE": {
+    "maxPax": 230,
+    "nominalPax": 230,
+    "gt": 15651,
+    "company": "Hapag-Lloyd Cruises",
+    "operativaHabitual": "transit"
+  },
+  "HANSEATIC INSPIRATION": {
+    "maxPax": 230,
+    "nominalPax": 230,
+    "gt": 15651,
+    "company": "Hapag-Lloyd Cruises",
+    "operativaHabitual": "transit"
+  },
+  "HANSEATIC SPIRIT": {
+    "maxPax": 230,
+    "nominalPax": 230,
+    "gt": 15651,
+    "company": "Hapag-Lloyd Cruises",
+    "operativaHabitual": "transit"
+  },
+  "SCENIC ECLIPSE": {
+    "maxPax": 228,
+    "nominalPax": 228,
+    "gt": 17545,
+    "company": "Scenic Luxury Cruises",
+    "operativaHabitual": "base"
+  },
+  "SCENIC ECLIPSE II": {
+    "maxPax": 228,
+    "nominalPax": 228,
+    "gt": 17545,
+    "company": "Scenic Luxury Cruises",
+    "operativaHabitual": "base"
+  },
+  "DOUGLAS MAWSON": {
+    "maxPax": 154,
+    "nominalPax": 130,
+    "gt": 8500,
+    "company": "Aurora Expeditions",
+    "operativaHabitual": "base"
+  },
+  "AMERA": {
+    "maxPax": 835,
+    "nominalPax": 835,
+    "gt": 39051,
+    "company": "Phoenix Reisen",
+    "operativaHabitual": "transit"
+  },
+  "ARTANIA": {
+    "maxPax": 1260,
+    "nominalPax": 1200,
+    "gt": 44588,
+    "company": "Phoenix Reisen",
+    "operativaHabitual": "transit"
+  },
+  "AMADEA": {
+    "maxPax": 600,
+    "nominalPax": 600,
+    "gt": 29008,
+    "company": "Phoenix Reisen",
+    "operativaHabitual": "transit"
+  },
+  "ALBATROS": {
+    "maxPax": 830,
+    "nominalPax": 800,
+    "gt": 28518,
+    "company": "Phoenix Reisen",
+    "operativaHabitual": "transit"
+  },
+  "DEUTSCHLAND": {
+    "maxPax": 550,
+    "nominalPax": 550,
+    "gt": 22400,
+    "company": "Phoenix Reisen",
+    "operativaHabitual": "transit"
+  },
+  "SPIRIT OF ADVENTURE": {
+    "maxPax": 999,
+    "nominalPax": 999,
+    "gt": 58119,
+    "company": "Saga Cruises",
+    "operativaHabitual": "transit"
+  },
+  "SPIRIT OF DISCOVERY": {
+    "maxPax": 999,
+    "nominalPax": 999,
+    "gt": 58250,
+    "company": "Saga Cruises",
+    "operativaHabitual": "transit"
+  },
+  "BOLETTE": {
+    "maxPax": 1656,
+    "nominalPax": 1338,
+    "gt": 62735,
+    "company": "Fred. Olsen Cruise Lines",
+    "operativaHabitual": "transit"
+  },
+  "BOREALIS": {
+    "maxPax": 1680,
+    "nominalPax": 1360,
+    "gt": 61849,
+    "company": "Fred. Olsen Cruise Lines",
+    "operativaHabitual": "transit"
+  },
+  "BALMORAL": {
+    "maxPax": 1778,
+    "nominalPax": 1350,
+    "gt": 43537,
+    "company": "Fred. Olsen Cruise Lines",
+    "operativaHabitual": "transit"
+  },
+  "WIND SURF": {
+    "maxPax": 342,
+    "nominalPax": 342,
+    "gt": 14745,
+    "company": "Windstar Cruises",
+    "operativaHabitual": "base"
+  },
+  "STAR LEGEND": {
+    "maxPax": 312,
+    "nominalPax": 312,
+    "gt": 12995,
+    "company": "Windstar Cruises",
+    "operativaHabitual": "base"
+  },
+  "STAR PRIDE": {
+    "maxPax": 312,
+    "nominalPax": 312,
+    "gt": 12995,
+    "company": "Windstar Cruises",
+    "operativaHabitual": "base"
+  },
+  "STAR BREEZE": {
+    "maxPax": 312,
+    "nominalPax": 312,
+    "gt": 12995,
+    "company": "Windstar Cruises",
+    "operativaHabitual": "base"
+  },
+  "SEA CLOUD": {
+    "maxPax": 64,
+    "nominalPax": 64,
+    "gt": 2532,
+    "company": "Sea Cloud Cruises",
+    "operativaHabitual": "base"
+  },
+  "SEA CLOUD II": {
+    "maxPax": 94,
+    "nominalPax": 94,
+    "gt": 3849,
+    "company": "Sea Cloud Cruises",
+    "operativaHabitual": "base"
+  },
+  "SEA CLOUD SPIRIT": {
+    "maxPax": 136,
+    "nominalPax": 136,
+    "gt": 4228,
+    "company": "Sea Cloud Cruises",
+    "operativaHabitual": "base"
+  },
+  "AZAMARA ONWARD": {
+    "maxPax": 702,
+    "nominalPax": 684,
+    "gt": 30277,
+    "company": "Azamara",
+    "operativaHabitual": "base"
+  },
+  "AZAMARA QUEST": {
+    "maxPax": 702,
+    "nominalPax": 684,
+    "gt": 30277,
+    "company": "Azamara",
+    "operativaHabitual": "base"
+  },
+  "AZAMARA JOURNEY": {
+    "maxPax": 702,
+    "nominalPax": 684,
+    "gt": 30277,
+    "company": "Azamara",
+    "operativaHabitual": "base"
+  },
+  "AZAMARA PURSUIT": {
+    "maxPax": 702,
+    "nominalPax": 684,
+    "gt": 30277,
+    "company": "Azamara",
+    "operativaHabitual": "base"
+  }
+}

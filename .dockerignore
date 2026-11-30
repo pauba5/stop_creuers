@@ -1,0 +1,10 @@
+node_modules
+.git
+.env
+*.log
+samples
+sample.pdf
+program1-daily/temp_*.pdf
+program1-daily/temp_ocr_*.png
+program3-monthly/output
+program3-monthly/preview_*.html

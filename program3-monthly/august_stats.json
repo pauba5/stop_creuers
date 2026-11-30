@@ -1,0 +1,44 @@
+{
+  "total_pax": 541721,
+  "total_ships": 96,
+  "ytd_pax_curr": 2843775,
+  "ytd_pax_prev": 2633669,
+  "total_co2": 23490,
+  "ytd_pct": 7.97769195749352,
+  "month_pct": 10.875714309105497,
+  "top_ships": [
+    {
+      "ship_name": "MSC WORLD EUROPA",
+      "capacity": 13524,
+      "company": "MSC Cruises"
+    },
+    {
+      "ship_name": "AIDACOSMA",
+      "capacity": 13200,
+      "company": "AIDA Cruises"
+    },
+    {
+      "ship_name": "COSTA SMERALDA",
+      "capacity": 13108,
+      "company": "Costa Cruises"
+    }
+  ],
+  "top_companies": [
+    {
+      "name": "MSC Cruises",
+      "pax": 211068
+    },
+    {
+      "name": "Costa Cruises",
+      "pax": 131080
+    },
+    {
+      "name": "AIDA Cruises",
+      "pax": 55467
+    },
+    {
+      "name": "Altres / Desconeguda",
+      "pax": 28479
+    }
+  ]
+}

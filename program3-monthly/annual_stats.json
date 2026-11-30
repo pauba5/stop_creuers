@@ -1,0 +1,118 @@
+{
+  "year": 2026,
+  "total_ships_2026": 876,
+  "total_ships_2025": 842,
+  "ships_diff_pct": "+4%",
+  "pax_official_2026": 3291964,
+  "pax_official_2025": 3079617,
+  "pax_diff_pct": "+7%",
+  "pax_full_2025": 3997443,
+  "total_co2_2026": 206423,
+  "total_co2_2025": 198557,
+  "co2_diff_pct": "+4%",
+  "cars_eq_year": 44875,
+  "monthly": [
+    {
+      "num": "01",
+      "name": "Gen",
+      "s26": 32,
+      "s25": 23,
+      "diffPct": "+39%"
+    },
+    {
+      "num": "02",
+      "name": "Feb",
+      "s26": 23,
+      "s25": 19,
+      "diffPct": "+21%"
+    },
+    {
+      "num": "03",
+      "name": "Mar",
+      "s26": 51,
+      "s25": 32,
+      "diffPct": "+59%"
+    },
+    {
+      "num": "04",
+      "name": "Abr",
+      "s26": 84,
+      "s25": 101,
+      "diffPct": "-17%"
+    },
+    {
+      "num": "05",
+      "name": "Mai",
+      "s26": 114,
+      "s25": 124,
+      "diffPct": "-8%"
+    },
+    {
+      "num": "06",
+      "name": "Jun",
+      "s26": 92,
+      "s25": 85,
+      "diffPct": "+8%"
+    },
+    {
+      "num": "07",
+      "name": "Jul",
+      "s26": 86,
+      "s25": 79,
+      "diffPct": "+9%"
+    },
+    {
+      "num": "08",
+      "name": "Ago",
+      "s26": 96,
+      "s25": 86,
+      "diffPct": "+12%"
+    },
+    {
+      "num": "09",
+      "name": "Set",
+      "s26": 99,
+      "s25": 99,
+      "diffPct": "0%"
+    },
+    {
+      "num": "10",
+      "name": "Oct",
+      "s26": 127,
+      "s25": 126,
+      "diffPct": "+1%"
+    }
+  ],
+  "topCompanies": [
+    {
+      "name": "MSC Cruises",
+      "pax": 995749,
+      "ships": 215,
+      "percent": 100
+    },
+    {
+      "name": "Costa Cruises",
+      "pax": 785815,
+      "ships": 141,
+      "percent": 79
+    },
+    {
+      "name": "AIDA Cruises",
+      "pax": 252471,
+      "ships": 46,
+      "percent": 25
+    },
+    {
+      "name": "Celebrity Cruises",
+      "pax": 93066,
+      "ships": 47,
+      "percent": 9
+    },
+    {
+      "name": "Royal Caribbean",
+      "pax": 79536,
+      "ships": 38,
+      "percent": 8
+    }
+  ]
+}

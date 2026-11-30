@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node program1-daily/index.js",
     "start:history": "node program2-history/migrate.js",
+    "start:monthly": "node program3-monthly/index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
