@@ -17,6 +17,27 @@ const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 const CSV_URL = "https://opendata.portdebarcelona.cat/dataset/0a5f703d-35e5-4262-84ac-b6930239f4aa/resource/9c803939-6ea4-4095-aa82-11127538154a/download/portbcncreuers.csv";
 
+// Format numèric català garantit (ex: 19.914) independent del locale de Docker/Linux
+function formatNum(n) {
+    return Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+// Data actual a hora local de Barcelona (Europe/Madrid)
+function getBarcelonaDateParts(targetDateOverride) {
+    if (targetDateOverride && /^\d{2}\/\d{2}\/\d{4}$/.test(targetDateOverride)) {
+        const [day, month, year] = targetDateOverride.split('/');
+        return { day, month, year };
+    }
+    const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Madrid',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+    }).formatToParts(new Date());
+    const get = (type) => parts.find(p => p.type === type)?.value || '';
+    return { day: get('day'), month: get('month'), year: get('year') };
+}
+
 // Carregar la base de dades de creuers
 async function loadShipsDatabase() {
     const dbPath = join(__dirname, 'data', 'ships_db.json');
@@ -34,14 +55,23 @@ function estimateShipCall(call, shipsDb) {
     const rawName = (call.vaixell || 'Desconegut').toUpperCase().trim();
     let shipData = shipsDb[rawName];
 
-    // Cerca flexible si el nom té variants (ex: espais o paraules clau)
+    // Cerca flexible segura (paraula completa, claus llargues primer) si el nom té petites variants OCR
     if (!shipData) {
-        for (const [key, data] of Object.entries(shipsDb)) {
-            if (rawName.includes(key) || key.includes(rawName)) {
+        const sortedEntries = Object.entries(shipsDb).sort((a, b) => b[0].length - a[0].length);
+        for (const [key, data] of sortedEntries) {
+            if (key.length < 6) continue;
+            const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const wordRe = new RegExp(`(^|\\s)${escaped}(\\s|$)`, 'i');
+            if (wordRe.test(rawName)) {
                 shipData = data;
                 break;
             }
         }
+    }
+
+    const isCataloged = Boolean(shipData);
+    if (!isCataloged) {
+        console.warn(`⚠️ [SHIPS DB] Vaixell NO catalogat a ships_db.json: "${rawName}". S'aplica capacitat per defecte (3.000 pax).`);
     }
 
     const maxPax = shipData ? shipData.maxPax : 3000;
@@ -93,6 +123,7 @@ function estimateShipCall(call, shipsDb) {
         horesEstada: Math.round(horesEstada * 10) / 10,
         tipusOperacio,
         isBase,
+        isCataloged,
         multiplier,
         capacitat: maxPax,
         nominalPax,
@@ -113,13 +144,11 @@ async function getBase64Logo() {
 }
 
 async function run() {
-    const today = new Date();
-    const day = String(today.getDate()).padStart(2, '0');
-    const month = String(today.getMonth() + 1).padStart(2, '0');
-    const year = today.getFullYear();
+    const { day, month, year } = getBarcelonaDateParts(process.env.TARGET_DATE);
     const dataAvuiSlash = `${day}/${month}/${year}`;
     const dataAvui = `${day}-${month}`;
     const avuiStr = `${year}-${month}-${day}`;
+    const isDryRun = process.env.DRY_RUN === 'true';
 
     console.log(`===============================================`);
     console.log(`Buscant previsió de creuers per a avui: ${dataAvuiSlash}`);
@@ -202,10 +231,10 @@ async function run() {
 
     console.log(`\n--- RESUM DEL DIA (${dataAvui}) ---`);
     console.log(`Total creuers: ${numVaixellsAvui}`);
-    console.log(`Capacitat màxima sumada: ${totalCapacitat.toLocaleString()} places`);
-    console.log(`Moviments totals estimats: ${paxEstimats.toLocaleString()} creueristes`);
-    console.log(`  • Port Base: ${vaixellsBase.length} vaixells (${movimentsBase.toLocaleString()} moviments, rotació x2)`);
-    console.log(`  • Trànsit: ${vaixellsTransit.length} vaixells (${movimentsTransit.toLocaleString()} moviments, x1)`);
+    console.log(`Capacitat màxima sumada: ${formatNum(totalCapacitat)} places`);
+    console.log(`Moviments totals estimats: ${formatNum(paxEstimats)} creueristes`);
+    console.log(`  • Port Base: ${vaixellsBase.length} vaixells (${formatNum(movimentsBase)} moviments, rotació x2)`);
+    console.log(`  • Trànsit: ${vaixellsTransit.length} vaixells (${formatNum(movimentsTransit)} moviments, x1)`);
 
     // Configurar colors i semàfor (Estil brutalista Stop Creuers)
     let bgColor = "#10b981"; // Verd esmeralda (0 creuers)
@@ -247,10 +276,11 @@ async function run() {
     let missatge = `🛳 *Previsió Diària - Port de Barcelona*\n`;
     missatge += `Data: ${dataAvui}\n\n`;
     missatge += `📊 *Semàfor de Pressió*: ${semaforIcon} ALERTA ${nivellAlerta}\n`;
-    missatge += `👥 *Moviments Estimats*: ${paxEstimats.toLocaleString()} creueristes\n`;
+    missatge += `👥 *Moviments Estimats*: ${formatNum(paxEstimats)} creueristes\n`;
     missatge += `🛳 *Creuers previstos*: ${numVaixellsAvui}\n\n`;
 
     let llistaVaixellsHtml = "";
+    const uncatalogedShips = escalesAvui.filter(v => !v.isCataloged).map(v => v.vaixell);
 
     if (numVaixellsAvui === 0) {
         missatge += `Cap creuer programat per a avui.\n`;
@@ -258,38 +288,50 @@ async function run() {
     } else {
         missatge += `*Vaixells previstos avui:*\n`;
         for (const v of escalesAvui) {
-            const tArribada = v.arribadaHora || v.arribada;
-            const tSortida = v.sortidaHora || v.sortida;
+            const isOvernight = v.arribada && v.sortida && v.arribada !== v.sortida;
+            const tArribada = isOvernight && v.arribadaHora ? `${v.arribada} ${v.arribadaHora}` : (v.arribadaHora || v.arribada);
+            const tSortida = isOvernight && v.sortidaHora ? `${v.sortida} ${v.sortidaHora}` : (v.sortidaHora || v.sortida);
             const tagClass = v.isBase ? 'tag-base' : 'tag-transit';
 
             llistaVaixellsHtml += `
                 <div class="ship-card">
                     <div class="ship-name">${v.vaixell}</div>
-                    <div class="ship-details" style="font-weight: 700; opacity: 1;">👥 ${v.pax.toLocaleString()} pax est. <span style="font-weight: 400; opacity: 0.8; font-size: 0.85em;">(Cap. ${v.capacitat.toLocaleString()})</span></div>
+                    <div class="ship-details" style="font-weight: 700; opacity: 1;">👥 ${formatNum(v.pax)} pax est. <span style="font-weight: 400; opacity: 0.8; font-size: 0.85em;">(Cap. ${formatNum(v.capacitat)})</span></div>
                     <div class="ship-details">${tArribada} a ${tSortida} | ${v.moll}</div>
                     <div class="ship-tag ${tagClass}">${v.tipusOperacio.toUpperCase()}</div>
                 </div>
             `;
 
-            missatge += `- *${v.vaixell}* (${v.pax.toLocaleString()} moviments | Cap. ${v.capacitat.toLocaleString()})\n  ${v.moll} | ${tArribada} a ${tSortida} -> _${v.tipusOperacio}_\n`;
+            missatge += `- *${v.vaixell}* (${formatNum(v.pax)} moviments | Cap. ${formatNum(v.capacitat)})\n  ${v.moll} | ${tArribada} a ${tSortida} -> _${v.tipusOperacio}_\n`;
         }
 
         missatge += `\n*Desglossament:*`;
         if (vaixellsBase.length > 0) {
-            missatge += `\n• *Port Base*: ${vaixellsBase.length} vaixell${vaixellsBase.length > 1 ? 's' : ''} -> ${movimentsBase.toLocaleString()} moviments (rotació 2x)`;
+            missatge += `\n• *Port Base*: ${vaixellsBase.length} vaixell${vaixellsBase.length > 1 ? 's' : ''} -> ${formatNum(movimentsBase)} moviments (rotació 2x)`;
         }
         if (vaixellsTransit.length > 0) {
-            missatge += `\n• *Trànsit*: ${vaixellsTransit.length} vaixell${vaixellsTransit.length > 1 ? 's' : ''} -> ${movimentsTransit.toLocaleString()} moviments (1x)`;
+            missatge += `\n• *Trànsit*: ${vaixellsTransit.length} vaixell${vaixellsTransit.length > 1 ? 's' : ''} -> ${formatNum(movimentsTransit)} moviments (1x)`;
+        }
+        if (uncatalogedShips.length > 0) {
+            missatge += `\n\n⚠️ _Vaixells pendents de catalogar (estimació per defecte 3.000 pax): ${uncatalogedShips.join(', ')}_`;
         }
     }
 
     missatge += `\n\n_Nota metodològica: Davant la decisió del Port de retirar la xifra de passatgers dels documents públics, el càlcul s'estima a partir de la capacitat màxima de cada vaixell i la ràtio de rotació del Port (x2 en Port Base per embarcats + desembarcats)._\n`;
     missatge += `\n*FONT:* Port de Barcelona (Previsió a 7 dies)\n`;
 
+    if (isDryRun) {
+        console.log("\n=== DRY RUN: MISSATGE TELEGRAM ===");
+        console.log(missatge);
+        console.log("=== FI DRY RUN ===");
+        return;
+    }
+
     // Generació d'imatges amb Puppeteer
     console.log("Iniciant Puppeteer per renderitzar les imatges...");
     const browser = await puppeteer.launch({ 
         headless: 'new', 
+        executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined,
         defaultViewport: { width: 1080, height: 1080 },
         args: [
             '--no-sandbox',
@@ -311,7 +353,7 @@ async function run() {
         .replace('{{LOGO_SRC}}', base64Logo)
         .replace('{{DATA_AVUI}}', dataAvui)
         .replace('{{NIVELL_ALERTA}}', nivellAlerta)
-        .replace('{{PAX_ESTIMATS}}', paxEstimats.toLocaleString())
+        .replace('{{PAX_ESTIMATS}}', formatNum(paxEstimats))
         .replace('{{NUM_VAIXELLS}}', numVaixellsAvui);
     
     const page1 = await browser.newPage();
@@ -340,22 +382,18 @@ async function run() {
 
     // Enviament a Telegram
     if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
-        try {
-            console.log("Enviant l'àlbum a Telegram...");
-            const bot = new Telegraf(TELEGRAM_BOT_TOKEN);
-            
-            await bot.telegram.sendMediaGroup(TELEGRAM_CHAT_ID, [
-                { type: 'photo', media: { source: Buffer.from(bufferSemafor) } },
-                { type: 'photo', media: { source: Buffer.from(bufferDetall) } }
-            ]);
-            
-            await bot.telegram.sendMessage(TELEGRAM_CHAT_ID, missatge, {
-                parse_mode: 'Markdown'
-            });
-            console.log("✅ Enviat correctament a Telegram.");
-        } catch (error) {
-            console.error("❌ Error enviant a Telegram:", error.message);
-        }
+        console.log("Enviant l'àlbum a Telegram...");
+        const bot = new Telegraf(TELEGRAM_BOT_TOKEN);
+        
+        await bot.telegram.sendMediaGroup(TELEGRAM_CHAT_ID, [
+            { type: 'photo', media: { source: Buffer.from(bufferSemafor) } },
+            { type: 'photo', media: { source: Buffer.from(bufferDetall) } }
+        ]);
+        
+        await bot.telegram.sendMessage(TELEGRAM_CHAT_ID, missatge, {
+            parse_mode: 'Markdown'
+        });
+        console.log("✅ Enviat correctament a Telegram.");
     } else {
         console.log("⚠️ Variables d'entorn de Telegram no presents o en mode prova. Imatges generades correctament en memòria.");
     }
@@ -375,7 +413,7 @@ run().then(() => {
     if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
         try {
             const bot = new Telegraf(TELEGRAM_BOT_TOKEN);
-            await bot.telegram.sendMessage(TELEGRAM_CHAT_ID, `⚠️ *Error Intern de Processament*: Ha fallat la generació de l'alerta.\n\nMotiu: ${err.message}`, { parse_mode: 'Markdown' });
+            await bot.telegram.sendMessage(TELEGRAM_CHAT_ID, `⚠️ Error Intern de Processament: Ha fallat la generació de l'alerta.\n\nMotiu: ${err.message}`);
         } catch (tErr) {
             console.error("No s'ha pogut enviar error intern a Telegram", tErr);
         }

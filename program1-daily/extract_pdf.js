@@ -8,20 +8,29 @@ import axios from 'axios';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-// Filtre de ferris segons la metodologia
+// Filtre de ferris i vaixells no creuer segons la metodologia
 export const ferryKeywords = [
     'GNV', 'GRIMALDI', 'BALEARIA', 'TRASMED', 'CRUISE ROMA', 'CRUISE BARCELONA', 
-    'CRUISE SARDEGNA', 'CRUISE EUROPA', 'MAJESTIC', 'TENACIA', 'ABEL MATUTES', 
+    'CRUISE SARDEGNA', 'CRUISE EUROPA', 'TENACIA', 'ABEL MATUTES', 
     'MARGARITA SALAS', 'CIUDAD DE', 'HYPATIA', 'ROSALIND FRANKLIN', 'KERRY', 
     'VOLCAN DE', 'MARTIN I SOLER', 'MARTÍN I SOLER', 'FLORENCIA', 'EXCELLENT', 
-    'EXCELSIOR', 'LA SUPREMA', 'ECO ', 'ELEANOR', 'SICILIA', 'NAPOLI', 
+    'EXCELSIOR', 'LA SUPREMA', 'LA SUPERBA', 'ECO ', 'ELEANOR', 'SICILIA', 'NAPOLI', 
     'CAP DE BARBARIA', 'RAMON LLULL', 'JAUME', 'MARIE CURIE', 'VISUVIUS',
-    'GUBAL', 'DENIA', 'JINANAH', 'ULUSOY', 'EUROCARGO'
+    'GUBAL', 'DENIA', 'JINANAH', 'ULUSOY', 'EUROCARGO', 'BAHAMA MAMA',
+    'RUSADIR', 'PASSIO PER FORMENTERA', 'POETA LOPEZ', 'CECILIA PAYNE',
+    'GOLDEN BRIDGE'
 ];
+
+// Noms exactes de ferris/ro-ro per evitar falsos positius amb creuers (ex: MAJESTIC vs MAJESTIC PRINCESS)
+export const ferryExactNames = new Set([
+    'MAJESTIC', 'FANTASTIC', 'SPLENDID', 'SUPERBA', 'SUPREMA',
+    'FORZA', 'ELYSSA', 'VENEZIA', 'ALLEGRA', 'AZZURRA', 'ARIES', 'ANTARES'
+]);
 
 export function isFerry(shipName) {
     if (!shipName) return false;
-    const name = shipName.toUpperCase();
+    const name = shipName.toUpperCase().trim();
+    if (ferryExactNames.has(name)) return true;
     return ferryKeywords.some(keyword => name.includes(keyword));
 }
 
@@ -144,17 +153,26 @@ export async function getCruiseCallsForDate(targetDateStr) {
         
         console.log(`[PREVISIÓ] Total escales trobades al PDF a 7 dies: ${allCalls.length}`);
         
-        // Filtrem per la data sol·licitada
-        const callsOnDate = allCalls.filter(call => {
-            if (call.pageDate === targetDateStr) return true;
-            // Fallback: si coincideix la data d'arribada o sortida
+        // Filtrem per la data sol·licitada: prioritzem coincidència exacta de pàgina
+        let callsOnDate = allCalls.filter(call => call.pageDate === targetDateStr);
+        if (callsOnDate.length === 0) {
+            // Fallback només si l'OCR no ha llegit la capçalera de data d'aquella pàgina
             const [dd, mm] = targetDateStr.split('/');
             const shortDate = `${dd}/${mm}`;
-            return call.arribadaData === shortDate || call.sortidaData === shortDate;
+            callsOnDate = allCalls.filter(call => call.arribadaData === shortDate || call.sortidaData === shortDate);
+        }
+
+        // Dedupliquem per número d'escala / nom de vaixell per evitar comptar dos cops un vaixell que fa nit
+        const seen = new Set();
+        const uniqueCallsOnDate = callsOnDate.filter(call => {
+            const key = call.escala ? `${call.escala}|${call.vaixell}` : `${call.vaixell}|${call.arribadaData}`;
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
         });
 
         // Excloem ferris
-        const cruiseCalls = callsOnDate.filter(call => !isFerry(call.vaixell));
+        const cruiseCalls = uniqueCallsOnDate.filter(call => !isFerry(call.vaixell));
         
         console.log(`[PREVISIÓ] Creuers identificats per a ${targetDateStr}: ${cruiseCalls.length}`);
         return cruiseCalls;

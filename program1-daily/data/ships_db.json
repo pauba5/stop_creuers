@@ -392,11 +392,11 @@
     "operativaHabitual": "transit"
   },
   "LEGEND OF THE SEAS": {
-    "maxPax": 2074,
-    "nominalPax": 1804,
-    "gt": 69130,
+    "maxPax": 7600,
+    "nominalPax": 5610,
+    "gt": 248663,
     "company": "Royal Caribbean",
-    "operativaHabitual": "transit"
+    "operativaHabitual": "base"
   },
   "NORWEGIAN EPIC": {
     "maxPax": 5183,
@@ -1426,5 +1426,404 @@
     "gt": 30277,
     "company": "Azamara",
     "operativaHabitual": "base"
+  },
+  "MSC EURIBIA": {
+    "maxPax": 6327,
+    "nominalPax": 4888,
+    "gt": 184011,
+    "company": "MSC Cruises",
+    "operativaHabitual": "base"
+  },
+  "VIKING VESTA": {
+    "maxPax": 998,
+    "nominalPax": 848,
+    "gt": 54300,
+    "company": "Viking Ocean Cruises",
+    "operativaHabitual": "base"
+  },
+  "OOSTERDAM": {
+    "maxPax": 2388,
+    "nominalPax": 2030,
+    "gt": 82305,
+    "company": "Holland America Line",
+    "operativaHabitual": "transit"
+  },
+  "WIND STAR": {
+    "maxPax": 148,
+    "nominalPax": 126,
+    "gt": 5307,
+    "company": "Windstar Cruises",
+    "operativaHabitual": "transit"
+  },
+  "WIND SPIRIT": {
+    "maxPax": 148,
+    "nominalPax": 126,
+    "gt": 5730,
+    "company": "Windstar Cruises",
+    "operativaHabitual": "transit"
+  },
+  "EVRIMA": {
+    "maxPax": 298,
+    "nominalPax": 253,
+    "gt": 25400,
+    "company": "The Ritz-Carlton Yacht Collection",
+    "operativaHabitual": "transit"
+  },
+  "LA BELLE DES OCEANS": {
+    "maxPax": 130,
+    "nominalPax": 111,
+    "gt": 5218,
+    "company": "CroisiEurope",
+    "operativaHabitual": "transit"
+  },
+  "ILMA": {
+    "maxPax": 448,
+    "nominalPax": 381,
+    "gt": 46750,
+    "company": "The Ritz-Carlton Yacht Collection",
+    "operativaHabitual": "transit"
+  },
+  "VOLENDAM": {
+    "maxPax": 1718,
+    "nominalPax": 1460,
+    "gt": 61214,
+    "company": "Holland America Line",
+    "operativaHabitual": "transit"
+  },
+  "EMERALD SAKARA": {
+    "maxPax": 100,
+    "nominalPax": 85,
+    "gt": 5300,
+    "company": "Emerald Cruises",
+    "operativaHabitual": "transit"
+  },
+  "WORLD TRAVELLER": {
+    "maxPax": 200,
+    "nominalPax": 170,
+    "gt": 9930,
+    "company": "Atlas Ocean Voyages",
+    "operativaHabitual": "transit"
+  },
+  "CARNIVAL FREEDOM": {
+    "maxPax": 3754,
+    "nominalPax": 3191,
+    "gt": 110000,
+    "company": "Carnival Cruise Line",
+    "operativaHabitual": "transit"
+  },
+  "LE BOREAL": {
+    "maxPax": 264,
+    "nominalPax": 224,
+    "gt": 10944,
+    "company": "Ponant",
+    "operativaHabitual": "transit"
+  },
+  "SEADREAM II": {
+    "maxPax": 112,
+    "nominalPax": 95,
+    "gt": 4253,
+    "company": "SeaDream Yacht Club",
+    "operativaHabitual": "transit"
+  },
+  "RENAISSANCE": {
+    "maxPax": 1100,
+    "nominalPax": 935,
+    "gt": 55575,
+    "company": "CFW Compagnie Française de Croisières",
+    "operativaHabitual": "transit"
+  },
+  "LE CHAMPLAIN": {
+    "maxPax": 184,
+    "nominalPax": 156,
+    "gt": 9920,
+    "company": "Ponant",
+    "operativaHabitual": "transit"
+  },
+  "VIDANTA WORLDS ELEGANT": {
+    "maxPax": 298,
+    "nominalPax": 253,
+    "gt": 15396,
+    "company": "Vidanta Cruises",
+    "operativaHabitual": "transit"
+  },
+  "NORWEGIAN SKY": {
+    "maxPax": 2400,
+    "nominalPax": 2040,
+    "gt": 77104,
+    "company": "Norwegian Cruise Line",
+    "operativaHabitual": "transit"
+  },
+  "LE DUMONT D'URVILLE": {
+    "maxPax": 184,
+    "nominalPax": 156,
+    "gt": 9920,
+    "company": "Ponant",
+    "operativaHabitual": "transit"
+  },
+  "STAD AMSTERDAM": {
+    "maxPax": 100,
+    "nominalPax": 85,
+    "gt": 1038,
+    "company": "Stad Amsterdam",
+    "operativaHabitual": "transit"
+  },
+  "SEADREAM I": {
+    "maxPax": 112,
+    "nominalPax": 95,
+    "gt": 4253,
+    "company": "SeaDream Yacht Club",
+    "operativaHabitual": "transit"
+  },
+  "CARNIVAL GLORY": {
+    "maxPax": 3754,
+    "nominalPax": 3191,
+    "gt": 110000,
+    "company": "Carnival Cruise Line",
+    "operativaHabitual": "transit"
+  },
+  "CARNIVAL DREAM": {
+    "maxPax": 4631,
+    "nominalPax": 3936,
+    "gt": 128251,
+    "company": "Carnival Cruise Line",
+    "operativaHabitual": "transit"
+  },
+  "NORWEGIAN LUNA": {
+    "maxPax": 4224,
+    "nominalPax": 3557,
+    "gt": 156300,
+    "company": "Norwegian Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "SAPPHIRE PRINCESS": {
+    "maxPax": 3214,
+    "nominalPax": 2732,
+    "gt": 115875,
+    "company": "Princess Cruises",
+    "operativaHabitual": "transit"
+  },
+  "AMBITION": {
+    "maxPax": 1200,
+    "nominalPax": 1020,
+    "gt": 48123,
+    "company": "Ambassador Cruise Line",
+    "operativaHabitual": "transit"
+  },
+  "HAMBURG": {
+    "maxPax": 420,
+    "nominalPax": 357,
+    "gt": 15067,
+    "company": "Plantours Kreuzfahrten",
+    "operativaHabitual": "transit"
+  },
+  "LUMINARA": {
+    "maxPax": 448,
+    "nominalPax": 381,
+    "gt": 46750,
+    "company": "The Ritz-Carlton Yacht Collection",
+    "operativaHabitual": "transit"
+  },
+  "CLUB MED 2": {
+    "maxPax": 386,
+    "nominalPax": 328,
+    "gt": 14983,
+    "company": "Club Med",
+    "operativaHabitual": "transit"
+  },
+  "MARDI GRAS": {
+    "maxPax": 6500,
+    "nominalPax": 5525,
+    "gt": 181808,
+    "company": "Carnival Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "NORWEGIAN JEWEL": {
+    "maxPax": 2866,
+    "nominalPax": 2436,
+    "gt": 93502,
+    "company": "Norwegian Cruise Line",
+    "operativaHabitual": "transit"
+  },
+  "WORLD NAVIGATOR": {
+    "maxPax": 200,
+    "nominalPax": 170,
+    "gt": 9923,
+    "company": "Atlas Ocean Voyages",
+    "operativaHabitual": "transit"
+  },
+  "LE LAPEROUSE": {
+    "maxPax": 184,
+    "nominalPax": 156,
+    "gt": 9920,
+    "company": "Ponant",
+    "operativaHabitual": "transit"
+  },
+  "NIEUW STATENDAM": {
+    "maxPax": 2666,
+    "nominalPax": 2266,
+    "gt": 99836,
+    "company": "Holland America Line",
+    "operativaHabitual": "transit"
+  },
+  "THE WORLD": {
+    "maxPax": 390,
+    "nominalPax": 332,
+    "gt": 43188,
+    "company": "ResidenSea",
+    "operativaHabitual": "transit"
+  },
+  "BRILLIANT LADY": {
+    "maxPax": 2770,
+    "nominalPax": 2355,
+    "gt": 110000,
+    "company": "Virgin Voyages",
+    "operativaHabitual": "base"
+  },
+  "CROWN PRINCESS": {
+    "maxPax": 3080,
+    "nominalPax": 2618,
+    "gt": 113561,
+    "company": "Princess Cruises",
+    "operativaHabitual": "transit"
+  },
+  "CARNIVAL VALOR": {
+    "maxPax": 3754,
+    "nominalPax": 3191,
+    "gt": 110000,
+    "company": "Carnival Cruise Line",
+    "operativaHabitual": "transit"
+  },
+  "VASCO DA GAMA": {
+    "maxPax": 1258,
+    "nominalPax": 1069,
+    "gt": 55875,
+    "company": "Nicko Cruises",
+    "operativaHabitual": "transit"
+  },
+  "ASUKA II": {
+    "maxPax": 872,
+    "nominalPax": 741,
+    "gt": 50142,
+    "company": "NYK Cruises",
+    "operativaHabitual": "transit"
+  },
+  "SYLVIA EARLE": {
+    "maxPax": 132,
+    "nominalPax": 112,
+    "gt": 8500,
+    "company": "Aurora Expeditions",
+    "operativaHabitual": "transit"
+  },
+  "EMERALD PRINCESS": {
+    "maxPax": 3080,
+    "nominalPax": 2618,
+    "gt": 113561,
+    "company": "Princess Cruises",
+    "operativaHabitual": "transit"
+  },
+  "CALEDONIAN SKY": {
+    "maxPax": 114,
+    "nominalPax": 97,
+    "gt": 4200,
+    "company": "APT Cruises",
+    "operativaHabitual": "transit"
+  },
+  "LE BOUGAINVILLE": {
+    "maxPax": 184,
+    "nominalPax": 156,
+    "gt": 9920,
+    "company": "Ponant",
+    "operativaHabitual": "transit"
+  },
+  "L'AUSTRAL": {
+    "maxPax": 264,
+    "nominalPax": 224,
+    "gt": 10944,
+    "company": "Ponant",
+    "operativaHabitual": "transit"
+  },
+  "ZUIDERDAM": {
+    "maxPax": 2272,
+    "nominalPax": 1931,
+    "gt": 82305,
+    "company": "Holland America Line",
+    "operativaHabitual": "transit"
+  },
+  "CARNIVAL SPIRIT": {
+    "maxPax": 2680,
+    "nominalPax": 2278,
+    "gt": 88500,
+    "company": "Carnival Cruise Line",
+    "operativaHabitual": "transit"
+  },
+  "AMBIENCE": {
+    "maxPax": 1400,
+    "nominalPax": 1190,
+    "gt": 70285,
+    "company": "Ambassador Cruise Line",
+    "operativaHabitual": "transit"
+  },
+  "ADVENTURE OF THE SEAS": {
+    "maxPax": 3807,
+    "nominalPax": 3236,
+    "gt": 137276,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "transit"
+  },
+  "CHRISTINA O": {
+    "maxPax": 34,
+    "nominalPax": 29,
+    "gt": 2250,
+    "company": "Charter Yacht",
+    "operativaHabitual": "transit"
+  },
+  "MSC WORLD ASIA": {
+    "maxPax": 6758,
+    "nominalPax": 5240,
+    "gt": 215863,
+    "company": "MSC Cruises",
+    "operativaHabitual": "base"
+  },
+  "MSC WORLD AMERICA": {
+    "maxPax": 6762,
+    "nominalPax": 5400,
+    "gt": 215863,
+    "company": "MSC Cruises",
+    "operativaHabitual": "base"
+  },
+  "STAR OF THE SEAS": {
+    "maxPax": 7600,
+    "nominalPax": 5610,
+    "gt": 248663,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "base"
+  },
+  "ICON OF THE SEAS": {
+    "maxPax": 7600,
+    "nominalPax": 5610,
+    "gt": 248663,
+    "company": "Royal Caribbean",
+    "operativaHabitual": "base"
+  },
+  "EXPLORA III": {
+    "maxPax": 1473,
+    "nominalPax": 926,
+    "gt": 72810,
+    "company": "Explora Journeys (MSC)",
+    "operativaHabitual": "base"
+  },
+  "NORWEGIAN AQUA": {
+    "maxPax": 4224,
+    "nominalPax": 3571,
+    "gt": 156300,
+    "company": "Norwegian Cruise Line",
+    "operativaHabitual": "base"
+  },
+  "NATIONAL GEOGRAPHIC ORION": {
+    "maxPax": 102,
+    "nominalPax": 102,
+    "gt": 4050,
+    "company": "Lindblad Expeditions",
+    "operativaHabitual": "transit"
   }
 }
