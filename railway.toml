@@ -1,13 +1,10 @@
 # Railway Cron Service config per a Stop Creuers - Alerta Diària
-# Execució diària a les 08:10h hora local de Barcelona (07:10h UTC a l'hivern CET)
+# Cron diari configurat a Railway Settings (10 7 * * * = 08:10 CET / 10 6 * * * a l'estiu CEST)
 
 [build]
 builder = "DOCKERFILE"
 dockerfilePath = "Dockerfile"
-context = "."
 
 [deploy]
-# 07:10 UTC = 08:10 CET (hora local de Barcelona)
-cronSchedule = "10 7 * * *"
 startCommand = "npm start"
 restartPolicyType = "NEVER"
