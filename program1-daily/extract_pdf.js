@@ -24,8 +24,15 @@ export const ferryKeywords = [
 // Noms exactes de ferris/ro-ro per evitar falsos positius amb creuers (ex: MAJESTIC vs MAJESTIC PRINCESS)
 export const ferryExactNames = new Set([
     'MAJESTIC', 'FANTASTIC', 'SPLENDID', 'SUPERBA', 'SUPREMA',
-    'FORZA', 'ELYSSA', 'VENEZIA', 'ALLEGRA', 'AZZURRA', 'ARIES', 'ANTARES'
+    'FORZA', 'ELYSSA', 'VENEZIA', 'ALLEGRA', 'AZZURRA', 'ARIES', 'ANTARES',
+    'ULYSSE', 'CARTHAGE', 'TANIT', 'SALAMMBO', 'AMILCAR'
 ]);
+
+// Molls exclusius de ferris, Ro-Ro i mercaderies (tots els creuers atraquen a Moll Adossat 01* o WTC 18*)
+export function isNonCruiseDock(moll) {
+    if (!moll) return false;
+    return /^(19|20|21|27|3\d)[A-Z]?$/i.test(moll.trim());
+}
 
 export function isFerry(shipName) {
     if (!shipName) return false;
@@ -152,14 +159,23 @@ export async function getCruiseCallsForDate(targetDateStr) {
         const allCalls = await parsePdfForecast(pdfPath);
         
         console.log(`[PREVISIÓ] Total escales trobades al PDF a 7 dies: ${allCalls.length}`);
+        if (allCalls.length === 0) {
+            throw new Error("L'OCR del PDF no ha pogut extreure cap escala.");
+        }
         
         // Filtrem per la data sol·licitada: prioritzem coincidència exacta de pàgina
         let callsOnDate = allCalls.filter(call => call.pageDate === targetDateStr);
-        if (callsOnDate.length === 0) {
+        const exactPageFound = callsOnDate.length > 0;
+
+        if (!exactPageFound) {
             // Fallback només si l'OCR no ha llegit la capçalera de data d'aquella pàgina
             const [dd, mm] = targetDateStr.split('/');
             const shortDate = `${dd}/${mm}`;
             callsOnDate = allCalls.filter(call => call.arribadaData === shortDate || call.sortidaData === shortDate);
+        }
+
+        if (callsOnDate.length === 0) {
+            throw new Error(`No s'ha trobat cap escala (ni creuers ni ferris) al PDF per a la data ${targetDateStr}.`);
         }
 
         // Dedupliquem per número d'escala / nom de vaixell per evitar comptar dos cops un vaixell que fa nit
@@ -171,10 +187,10 @@ export async function getCruiseCallsForDate(targetDateStr) {
             return true;
         });
 
-        // Excloem ferris
-        const cruiseCalls = uniqueCallsOnDate.filter(call => !isFerry(call.vaixell));
+        // Excloem ferris i molls exclusius de mercaderies/ferris (ex: Ro-Ro al moll 30A)
+        const cruiseCalls = uniqueCallsOnDate.filter(call => !isFerry(call.vaixell) && !isNonCruiseDock(call.moll));
         
-        console.log(`[PREVISIÓ] Creuers identificats per a ${targetDateStr}: ${cruiseCalls.length}`);
+        console.log(`[PREVISIÓ] Escales totals del dia ${targetDateStr}: ${uniqueCallsOnDate.length} -> Creuers identificats: ${cruiseCalls.length}`);
         return cruiseCalls;
     } finally {
         await fs.unlink(pdfPath).catch(() => {});

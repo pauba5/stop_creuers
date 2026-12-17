@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import puppeteer from 'puppeteer';
 import fs from 'fs/promises';
-import { getCruiseCallsForDate, isFerry } from './extract_pdf.js';
+import { getCruiseCallsForDate, isFerry, isNonCruiseDock } from './extract_pdf.js';
 
 // Carregar variables d'entorn
 const __filename = fileURLToPath(import.meta.url);
@@ -15,7 +15,12 @@ dotenv.config({ path: join(__dirname, '..', '.env') });
 
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
-const CSV_URL = "https://opendata.portdebarcelona.cat/dataset/0a5f703d-35e5-4262-84ac-b6930239f4aa/resource/9c803939-6ea4-4095-aa82-11127538154a/download/portbcncreuers.csv";
+// CSVs oficials d'Open Data amb columna VAIXELLTIPUS (separa "Passatge" de "Transbordadors" i "Ro-Ro")
+const FALLBACK_CSV_URLS = [
+    "https://opendata.portdebarcelona.cat/dataset/342fe09b-017b-4019-a743-ee773f09befd/resource/72f0fc9e-b4b4-4a61-a0fb-e7b65b601b4d/download/arribadesavui.csv",
+    "https://opendata.portdebarcelona.cat/dataset/342fe09b-017b-4019-a743-ee773f09befd/resource/4bf1ccd0-5132-4d54-81d4-1ab72d5542e9/download/sortidesavui.csv",
+    "https://opendata.portdebarcelona.cat/dataset/21315800-f5c7-40b1-9154-716272108775/resource/d7a6cc76-0795-48a3-90ea-b5fa8e6ee599/download/arribadessetdies.csv"
+];
 
 // Format numèric català garantit (ex: 19.914) independent del locale de Docker/Linux
 function formatNum(n) {
@@ -156,61 +161,70 @@ async function run() {
 
     const shipsDb = await loadShipsDatabase();
     let cruiseCalls = [];
+    let pdfSucceeded = false;
 
     // FONT 1: PDF de previsions a 7 dies (Font més estable i actualitzada a diari)
     try {
         console.log(`[FONT 1] Intentant obtenir escales des del PDF de previsió...`);
         cruiseCalls = await getCruiseCallsForDate(dataAvuiSlash);
+        pdfSucceeded = true;
     } catch (pdfErr) {
-        console.warn(`[FONT 1] Ha fallat l'extracció del PDF (${pdfErr.message}). Provant FONT 2 (CSV Open Data)...`);
+        console.warn(`[FONT 1] Ha fallat l'extracció del PDF (${pdfErr.message}). Provant FONT 2 (CSVs oficials Open Data)...`);
     }
 
-    // FONT 2: Fallback al CSV d'Open Data si el PDF no ha donat resultats
-    if (cruiseCalls.length === 0) {
-        try {
-            console.log(`[FONT 2] Descarregant CSV des d'Open Data...`);
-            const csvResp = await axios.get(CSV_URL, { timeout: 30000 });
-            const parsed = Papa.parse(csvResp.data, { header: true, skipEmptyLines: true, delimiter: ',' });
-            
-            for (const row of parsed.data) {
-                const vaixell = row['VAIXELLNOM'] || row['NOMVAIXELL'] || row['VAIXELL'] || '';
-                const tipus = row['VAIXELLTIPUS'] || '';
-                if (tipus && tipus !== 'Passatge') continue;
-                if (isFerry(vaixell)) continue;
+    // FONT 2: Fallback NOMÉS si FONT 1 (PDF) ha fallat (mai quan el PDF s'ha llegit bé amb 0 creuers = Alerta Verda)
+    if (!pdfSucceeded) {
+        let fallbackOkCount = 0;
+        const seenFallback = new Set();
 
-                let arribada = row['ETADIA'] || row['ARRIBADA'] || '';
-                let sortida = row['ETDDIA'] || row['SORTIDA'] || '';
-                let arribadaHora = row['ETAHORA'] || '';
-                let sortidaHora = row['ETDHORA'] || '';
+        for (const csvUrl of FALLBACK_CSV_URLS) {
+            try {
+                console.log(`[FONT 2] Descarregant ${csvUrl.split('/').pop()}...`);
+                const csvResp = await axios.get(csvUrl, { timeout: 30000 });
+                const parsed = Papa.parse(csvResp.data, { header: true, skipEmptyLines: true, delimiter: ',' });
+                fallbackOkCount++;
 
-                if (arribada.includes(' ')) {
-                    const parts = arribada.split(' ');
-                    arribada = parts[0];
-                    if (!arribadaHora) arribadaHora = parts[1];
-                }
-                if (sortida.includes(' ')) {
-                    const parts = sortida.split(' ');
-                    sortida = parts[0];
-                    if (!sortidaHora) sortidaHora = parts[1];
-                }
+                for (const row of parsed.data) {
+                    const vaixell = (row['VAIXELLNOM'] || '').trim();
+                    const tipus = (row['VAIXELLTIPUS'] || '').trim();
+                    const mollCodi = (row['MOLLCODI'] || '').trim();
 
-                // Comprovar si està a port avui
-                const matchAvui = arribada.includes(dataAvui) || sortida.includes(dataAvui) || arribada === avuiStr || sortida === avuiStr;
-                if (matchAvui) {
+                    // Només creuers oficials ("Passatge"), excloent "Transbordadors", "Ro-Ro", etc.
+                    if (tipus !== 'Passatge') continue;
+                    if (!vaixell || isFerry(vaixell) || isNonCruiseDock(mollCodi)) continue;
+
+                    const etaDia = (row['ETADIA'] || '').trim(); // YYYY-MM-DD
+                    const etdDia = (row['ETDDIA'] || '').trim(); // YYYY-MM-DD
+                    if (!etaDia) continue;
+
+                    const isAtPortToday = etdDia
+                        ? (etaDia <= avuiStr && avuiStr <= etdDia)
+                        : (etaDia === avuiStr);
+                    if (!isAtPortToday) continue;
+
+                    const escalaKey = `${(row['ESCALANUM'] || '').split('-')[0]}|${vaixell.toUpperCase()}`;
+                    if (seenFallback.has(escalaKey)) continue;
+                    seenFallback.add(escalaKey);
+
+                    const toDDMM = (iso) => iso && iso.length >= 10 ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}` : iso;
                     cruiseCalls.push({
-                        vaixell,
-                        moll: row['TERMINALNOM'] || row['MOLL'] || 'Desconegut',
-                        arribadaData: arribada,
-                        arribadaHora,
-                        sortidaData: sortida,
-                        sortidaHora,
-                        origen: row['ORIGEN'] || row['PORTORIGENNOM'] || '',
-                        desti: row['DESTI'] || row['PORTDESTINOM'] || ''
+                        vaixell: vaixell.toUpperCase(),
+                        moll: mollCodi || row['TERMINALNOM'] || 'Desconegut',
+                        arribadaData: toDDMM(etaDia),
+                        arribadaHora: (row['ETAHORA'] || '').trim(),
+                        sortidaData: toDDMM(etdDia || etaDia),
+                        sortidaHora: (row['ETDHORA'] || '').trim(),
+                        origen: (row['PORTORIGENNOM'] || '').trim(),
+                        desti: (row['PORTDESTINOM'] || '').trim()
                     });
                 }
+            } catch (csvErr) {
+                console.warn(`[FONT 2] Error descarregant ${csvUrl.split('/').pop()}: ${csvErr.message}`);
             }
-        } catch (csvErr) {
-            console.warn(`[FONT 2] Ha fallat també el CSV Open Data: ${csvErr.message}`);
+        }
+
+        if (fallbackOkCount === 0) {
+            throw new Error("No s'ha pogut obtenir la previsió ni del PDF (FONT 1) ni dels CSVs d'Open Data (FONT 2).");
         }
     }
 

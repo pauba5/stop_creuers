@@ -1825,5 +1825,26 @@
     "gt": 4050,
     "company": "Lindblad Expeditions",
     "operativaHabitual": "transit"
+  },
+  "VIKING LIBRA": {
+    "maxPax": 998,
+    "nominalPax": 998,
+    "gt": 54300,
+    "company": "Viking Ocean Cruises",
+    "operativaHabitual": "base"
+  },
+  "VIKING YIDUN": {
+    "maxPax": 930,
+    "nominalPax": 930,
+    "gt": 47800,
+    "company": "Viking Ocean Cruises",
+    "operativaHabitual": "base"
+  },
+  "STAR EXPLORER": {
+    "maxPax": 224,
+    "nominalPax": 224,
+    "gt": 9923,
+    "company": "Windstar Cruises",
+    "operativaHabitual": "base"
   }
 }
